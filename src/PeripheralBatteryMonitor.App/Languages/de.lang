@@ -74,6 +74,8 @@ about.device.logitech = Logitech LIGHTSPEED- und Unifying-Geräte — am eigenen
 about.device.steelseries = Kabellose Headsets SteelSeries Arctis Nova 5 / 7
 about.device.razer = Kabellose Razer-Mäuse am HyperSpeed-Dongle oder über Bluetooth
 about.device.eightbitdo = 8BitDo-Controller im DInput-Modus — über ihren 2,4-GHz-Dongle oder per Kabel
+about.device.sony = PlayStation DualSense, DualSense Edge und DualShock 4 — per Kabel oder Bluetooth
+about.device.atk = Kabellose Mäuse von ATK, VXE, Pulsar und Kysona — am eigenen Dongle oder per Kabel
 about.author = von o0Zz — {0}
 about.link.failed = Die Seite konnte nicht geöffnet werden
 

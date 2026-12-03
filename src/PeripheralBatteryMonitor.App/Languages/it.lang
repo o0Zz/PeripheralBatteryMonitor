@@ -74,6 +74,8 @@ about.device.logitech = Dispositivi Logitech LIGHTSPEED e Unifying — sul propr
 about.device.steelseries = Cuffie senza fili SteelSeries Arctis Nova 5 / 7
 about.device.razer = Mouse senza fili Razer con dongle HyperSpeed o Bluetooth
 about.device.eightbitdo = Controller 8BitDo in modalità DInput — con il loro dongle a 2,4 GHz o via cavo
+about.device.sony = PlayStation DualSense, DualSense Edge e DualShock 4 — via cavo o Bluetooth
+about.device.atk = Mouse senza fili ATK, VXE, Pulsar e Kysona — con il loro dongle o via cavo
 about.author = di o0Zz — {0}
 about.link.failed = Impossibile aprire la pagina
 

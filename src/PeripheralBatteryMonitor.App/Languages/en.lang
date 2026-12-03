@@ -83,6 +83,8 @@ about.device.logitech = Logitech LIGHTSPEED and Unifying devices — on their ow
 about.device.steelseries = SteelSeries Arctis Nova 5 / 7 wireless headsets
 about.device.razer = Razer wireless mice on a HyperSpeed dongle or Bluetooth
 about.device.eightbitdo = 8BitDo controllers in DInput mode — on their 2.4 GHz dongle or a cable
+about.device.sony = PlayStation DualSense, DualSense Edge and DualShock 4 — on a cable or Bluetooth
+about.device.atk = ATK, VXE, Pulsar and Kysona wireless mice — on their dongle or a cable
 # {0} the project URL
 about.author = by o0Zz — {0}
 about.link.failed = Could not open the page

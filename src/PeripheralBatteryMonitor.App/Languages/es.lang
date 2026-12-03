@@ -74,6 +74,8 @@ about.device.logitech = Dispositivos Logitech LIGHTSPEED y Unifying — con su p
 about.device.steelseries = Auriculares inalámbricos SteelSeries Arctis Nova 5 / 7
 about.device.razer = Ratones inalámbricos Razer con adaptador HyperSpeed o Bluetooth
 about.device.eightbitdo = Mandos 8BitDo en modo DInput — con su dongle de 2,4 GHz o por cable
+about.device.sony = PlayStation DualSense, DualSense Edge y DualShock 4 — por cable o Bluetooth
+about.device.atk = Ratones inalámbricos ATK, VXE, Pulsar y Kysona — con su dongle o por cable
 about.author = por o0Zz — {0}
 about.link.failed = No se ha podido abrir la página
 

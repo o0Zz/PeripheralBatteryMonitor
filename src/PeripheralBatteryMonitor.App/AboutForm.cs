@@ -22,6 +22,8 @@ namespace PeripheralBatteryMonitor
             "about.device.steelseries",
             "about.device.razer",
             "about.device.eightbitdo",
+            "about.device.sony",
+            "about.device.atk",
         };
 
         internal AboutForm()
