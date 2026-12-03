@@ -58,6 +58,9 @@ info.state.connected = 已连接
 info.state.disconnected = 已断开
 info.lastUpdated = 上次更新：
 info.never = -
+info.menu.unpair = 取消配对...
+info.unpair.confirm = 要从 Windows 中删除“{0}”吗？\n再次使用前需要重新配对。
+info.unpair.failed = 无法取消配对“{0}”。\n{1}
 
 # ---- 关于窗口 ----
 about.title = 关于 Peripheral Battery Monitor

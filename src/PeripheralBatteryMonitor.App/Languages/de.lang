@@ -58,6 +58,9 @@ info.state.connected = Verbunden
 info.state.disconnected = Getrennt
 info.lastUpdated = Zuletzt aktualisiert:
 info.never = -
+info.menu.unpair = Kopplung aufheben...
+info.unpair.confirm = '{0}' aus Windows entfernen?\nUm es wieder zu verwenden, muss es erneut gekoppelt werden.
+info.unpair.failed = Die Kopplung von '{0}' konnte nicht aufgehoben werden.\n{1}
 
 # ---- Info ----
 about.title = Über Peripheral Battery Monitor

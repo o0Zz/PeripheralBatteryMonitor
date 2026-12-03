@@ -10,6 +10,14 @@ namespace PeripheralBatteryMonitor
         private Func<bool> hideUnknownBattery;
         private Action refreshNow;
 
+        private readonly ContextMenuStrip deviceMenu = new ContextMenuStrip();
+        private readonly ToolStripMenuItem menuUnpair = new ToolStripMenuItem();
+        private BatteryDevice menuTarget;
+
+            //A message box takes activation from this window, and Deactivate would hide it
+            //underneath its own dialog.
+        private bool showingDialog;
+
             //This window renders battery state, it does not own it -- the same reason
             //hideUnknownBattery arrives as a callback rather than being read from the registry.
         public Info(DeviceManager deviceManager, Func<bool> hideUnknownBattery, Action refreshNow)
@@ -18,6 +26,11 @@ namespace PeripheralBatteryMonitor
             this.deviceManager = deviceManager;
             this.hideUnknownBattery = hideUnknownBattery;
             this.refreshNow = refreshNow;
+
+            menuUnpair.Click += menuUnpair_Click;
+            deviceMenu.Items.Add(menuUnpair);
+            deviceMenu.Opening += deviceMenu_Opening;
+            listView1.ContextMenuStrip = deviceMenu;
         }
 
         /// <summary>
@@ -35,6 +48,7 @@ namespace PeripheralBatteryMonitor
             }
             toolStripStatusLabel1.Text = Strings.Get("info.lastUpdated") + " ";
             toolStripRefresh.Text = Strings.Get("button.refresh");
+            menuUnpair.Text = Strings.Get("info.menu.unpair");
         }
 
             //Here rather than in the constructor: ListView column widths are plain integers
@@ -103,7 +117,76 @@ namespace PeripheralBatteryMonitor
 
         private void Info_Deactivate(object sender, EventArgs e)
         {
-            Hide();
+            if (!showingDialog)
+                Hide();
+        }
+
+            //The row under the pointer, not the selection: a right-click on empty space below
+            //the rows would otherwise act on whichever row was selected last.
+        private void deviceMenu_Opening(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            ListViewItem item = listView1.HitTest(listView1.PointToClient(Cursor.Position)).Item;
+            menuTarget = item == null ? null : item.Tag as BatteryDevice;
+
+            if (menuTarget == null || !menuTarget.CanUnpair())
+            {
+                e.Cancel = true;
+                return;
+            }
+
+            item.Selected = true;
+        }
+
+        private void menuUnpair_Click(object sender, EventArgs e)
+        {
+            BatteryDevice device = menuTarget;
+            if (device == null)
+                return;
+
+            showingDialog = true;
+            try
+            {
+                DialogResult answer = MessageBox.Show(this,
+                    Strings.Format("info.unpair.confirm", device.GetName()),
+                    Strings.Get("app.name"),
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+                if (answer != DialogResult.Yes)
+                    return;
+
+                Cursor previous = Cursor.Current;
+                Cursor.Current = Cursors.WaitCursor;
+                try
+                {
+                    deviceManager.Unpair(device);
+                }
+                catch (Exception ex)
+                {
+                    Cursor.Current = previous;
+                    MessageBox.Show(this,
+                        Strings.Format("info.unpair.failed", device.GetName(), DescribeFailure(ex)),
+                        Strings.Get("app.name"),
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                finally
+                {
+                    Cursor.Current = previous;
+                }
+            }
+            finally
+            {
+                showingDialog = false;
+            }
+
+            Populate();
+        }
+
+            //A faulted WinRT task arrives wrapped, and the wrapper's own message names nothing.
+        private static string DescribeFailure(Exception ex)
+        {
+            AggregateException aggregate = ex as AggregateException;
+            if (aggregate != null && aggregate.InnerExceptions.Count > 0)
+                ex = aggregate.InnerExceptions[0];
+            return ex.Message;
         }
 
         private void Info_Activated(object sender, EventArgs e)
@@ -143,7 +226,8 @@ namespace PeripheralBatteryMonitor
 
                 ListViewItem listViewItem = new ListViewItem
                 {
-                    Text = device.GetName()
+                    Text = device.GetName(),
+                    Tag = device
                 };
                 listViewItem.SubItems.Add(Strings.Get(device.IsConnected()
                     ? "info.state.connected" : "info.state.disconnected"));

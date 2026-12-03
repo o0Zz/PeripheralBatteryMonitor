@@ -186,6 +186,13 @@ namespace PeripheralBatteryMonitor
             return transport;
         }
 
+            //A device behind a USB dongle has no pairing: it is listed for as long as it is
+            //plugged in.
+        public bool CanUnpair()
+        {
+            return transport != DeviceTransport.UsbHid;
+        }
+
         public DateTime GetLastUpdatedTime()
         {
             return lastUpdatedTime;

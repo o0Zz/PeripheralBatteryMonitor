@@ -58,6 +58,9 @@ info.state.connected = Connecté
 info.state.disconnected = Déconnecté
 info.lastUpdated = Dernière mise à jour :
 info.never = -
+info.menu.unpair = Dissocier...
+info.unpair.confirm = Supprimer '{0}' de Windows ?\nPour l'utiliser à nouveau, il faudra l'appairer de nouveau.
+info.unpair.failed = Impossible de dissocier '{0}'.\n{1}
 
 # ---- À propos ----
 about.title = À propos de Peripheral Battery Monitor

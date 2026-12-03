@@ -65,6 +65,11 @@ info.state.connected = Connected
 info.state.disconnected = Disconnected
 info.lastUpdated = Last updated:
 info.never = -
+info.menu.unpair = Unpair...
+# {0} device name
+info.unpair.confirm = Remove '{0}' from Windows?\nTo use it again you will have to pair it again.
+# {0} device name, {1} the reason Windows gave
+info.unpair.failed = Could not unpair '{0}'.\n{1}
 
 # ---- About box ----
 about.title = About Peripheral Battery Monitor

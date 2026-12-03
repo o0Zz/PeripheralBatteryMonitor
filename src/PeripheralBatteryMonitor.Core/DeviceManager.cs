@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Windows.Devices.Enumeration;
 using PeripheralBatteryMonitor.Contracts;
+using PeripheralBatteryMonitor.Diagnostics;
 using PeripheralBatteryMonitor.Hid;
 
 namespace PeripheralBatteryMonitor
@@ -254,6 +256,42 @@ namespace PeripheralBatteryMonitor
                     return true;
             }
             return false;
+        }
+
+            //Unpairing waits on the Bluetooth stack, which can take several seconds for a
+            //device that is out of range.
+        private const int UNPAIR_TIMEOUT_MS = 15000;
+
+        /// <summary>
+        /// Removes the pairing from Windows, the same as "Remove device" in Settings, and stops
+        /// tracking the device. Throws with Windows' reason when the unpairing fails.
+        /// </summary>
+        public void Unpair(BatteryDevice device)
+        {
+            if (device == null || !device.CanUnpair())
+                throw new InvalidOperationException("Only a Bluetooth device has a pairing to remove.");
+
+            string id = ((IBatteryDeviceContext)device).DeviceId;
+            DeviceInformation info = Await(
+                DeviceInformation.CreateFromIdAsync(id, requestedProperties, DeviceInformationKind.AssociationEndpoint).AsTask());
+
+            DeviceUnpairingResult result = Await(info.Pairing.UnpairAsync().AsTask());
+            Log.Write("Unpair", "'" + device.GetName() + "' " + result.Status);
+
+            if (result.Status != DeviceUnpairingResultStatus.Unpaired
+                && result.Status != DeviceUnpairingResultStatus.AlreadyUnpaired)
+                throw new InvalidOperationException(result.Status.ToString());
+
+                //The watcher reports the change too, but only while it is running; without
+                //automatic detection it has stopped after its first enumeration.
+            RemoveDevice(id);
+        }
+
+        private static T Await<T>(Task<T> task)
+        {
+            if (!task.Wait(UNPAIR_TIMEOUT_MS))
+                throw new TimeoutException("Windows did not answer within " + (UNPAIR_TIMEOUT_MS / 1000) + " seconds.");
+            return task.Result;
         }
 
         private void RemoveDevice(string id)

@@ -75,6 +75,8 @@
             // listView1
             // 
             this.listView1.HideSelection = false;
+            this.listView1.FullRowSelect = true;
+            this.listView1.MultiSelect = false;
             // Docked, not placed. This used to be pinned at (0,-3) with a fixed 416x143 --
             // the negative Y hid its top border and the height was hand-fitted to leave room
             // for the status strip, landing 2 px short of it. Neither survives the window
