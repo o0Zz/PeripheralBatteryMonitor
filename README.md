@@ -14,6 +14,7 @@ Device supported :
  - **SteelSeries Arctis Nova** wireless headsets (Nova 5/5X, Nova 7/7P/7X and editions)
  - **8BitDo** controllers in DInput mode (Ultimate 2 Wireless, Ultimate 3, Pro 2, Pro 3, SN30 Pro, SF30 Pro)
  - **PlayStation** controllers over USB or Bluetooth (DualSense, DualSense Edge, DualShock 4)
+ - **ATK / VXE / Pulsar / Kysona** wireless mice, on their USB dongle or a cable (ATK Blazing Sky X1 V2, VXE R1 SE+, Pulsar X2 V2, Kysona M600, ...)
 
 Features:
  - **Notifications**: Whenever a device drops below 20% a balloon notification fires (once per device, per low-battery transition).

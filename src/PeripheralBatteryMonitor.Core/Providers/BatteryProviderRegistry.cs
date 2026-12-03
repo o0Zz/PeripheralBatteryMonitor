@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PeripheralBatteryMonitor.Contracts;
+using PeripheralBatteryMonitor.Providers.Atk;
 using PeripheralBatteryMonitor.Providers.EightBitDo;
 using PeripheralBatteryMonitor.Providers.Logitech;
 using PeripheralBatteryMonitor.Providers.Razer;
@@ -31,6 +32,7 @@ namespace PeripheralBatteryMonitor.Providers
             Register(() => new RazerBatteryProvider());           //6. Razer feature reports (USB HID only)
             Register(() => new EightBitDoBatteryProvider());      //7. 8BitDo DInput input stream (USB HID only)
             Register(() => new SonyBatteryProvider());            //8. PlayStation input stream (USB HID and Bluetooth Classic)
+            Register(() => new AtkBatteryProvider());             //9. ATK protocol mice: ATK, VXE, Pulsar, Kysona (USB HID only)
         }
 
         public static void Register(Func<IBatteryProvider> factory)

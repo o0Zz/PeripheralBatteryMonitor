@@ -1,5 +1,6 @@
 using PeripheralBatteryMonitor.Hid;
 using PeripheralBatteryMonitor.Providers;
+using PeripheralBatteryMonitor.Providers.Atk;
 using PeripheralBatteryMonitor.Providers.Sony;
 using Xunit;
 
@@ -34,6 +35,35 @@ namespace PeripheralBatteryMonitor.Tests
             Assert.Equal("vid_046d&pid_c547&mi_02|b&b78eb83&0", HidInterfaceInfo.CollectionGroupKey(USB_PATH));
             Assert.Equal(HidInterfaceInfo.CollectionGroupKey(USB_PATH),
                 HidInterfaceInfo.CollectionGroupKey(USB_PATH.Replace("col02#b&b78eb83&0&0001", "col01#b&b78eb83&0&0000")));
+        }
+
+        [Fact]
+        public void SpecRegistryClaimsAtkVendorCollectionOnBothVendorIds()
+        {
+            HidInterfaceInfo dongle = AtkCollection(0x373B, 0x11FE,
+                @"\\?\hid#vid_373b&pid_11fe&mi_01&col05#a&3950095f&0&0004#{4d1e55b2-f16f-11cf-88cb-001111000030}");
+            Assert.Same(AtkBatteryProvider.AltHidSpec, HidDeviceSpecRegistry.Match(dongle));
+
+            HidInterfaceInfo wired = AtkCollection(0x3554, 0xF58F,
+                @"\\?\hid#vid_3554&pid_f58f&mi_01&col05#a&1234abcd&0&0004#{4d1e55b2-f16f-11cf-88cb-001111000030}");
+            Assert.Same(AtkBatteryProvider.HidSpec, HidDeviceSpecRegistry.Match(wired));
+
+            HidInterfaceInfo mouse = AtkCollection(0x373B, 0x11FE, dongle.Path.Replace("col05", "col08"));
+            mouse.UsagePage = 0x0001;
+            Assert.Null(HidDeviceSpecRegistry.Match(mouse));
+        }
+
+        private static HidInterfaceInfo AtkCollection(ushort vendorId, ushort productId, string path)
+        {
+            HidInterfaceInfo info = new HidInterfaceInfo();
+            info.Path = path;
+            info.VendorId = vendorId;
+            info.ProductId = productId;
+            info.UsagePage = 0xFF02;
+            info.Usage = 0x0002;
+            info.InputReportByteLength = 17;
+            info.OutputReportByteLength = 17;
+            return info;
         }
 
         [Fact]

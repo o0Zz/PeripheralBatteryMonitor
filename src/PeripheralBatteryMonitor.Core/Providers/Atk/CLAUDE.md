@@ -1,0 +1,17 @@
+# ATK provider
+
+Loaded when working under `Providers/Atk/`.
+
+- `Atk/AtkBatteryProvider` covers every mouse that speaks the **ATK protocol**: ATK and VXE dongles on vendor id `0x373B`, and ATK wired mice, ATK 1K receivers, Pulsar, Kysona and VXE on `0x3554`. No public name exists for the protocol; ATK, Pulsar and Kysona all speak it, and the Linux `hid-pulsar` driver (queued for 7.4) serves all of them and replaced `hid-kysona`. The device publishes one vendor collection at usage page `0xFF02` / usage `0x0002` with 17-byte input and output reports, report id `0x08`. A frame is `[0]=0x08`, `[1]=command`, `[2]=status`, `[3..4]=EEPROM address`, `[5]=data length`, `[6..15]=data`, `[16]=checksum`. The checksum is `0x55 - sum(bytes 0..15)`, **report id included**. The reply comes back as an input report that echoes the command byte, so `IsReplyTo` checks the id, the echo and the checksum. Event frames (command `0x0A`) arrive on the same collection, which is why a transaction reads up to four frames.
+
+  Two commands are used. `0x03` asks the dongle whether the mouse is online: `[6]=1` means online, `0` means off. `0x04` reads the battery: `[6]` is the percentage, `[7]=1` means charging, `[8..9]` is the voltage in mV, big-endian. Both a plain `WriteFile` and `HidD_SetOutputReport` work; the provider uses `HidDevice.Write`.
+
+  **The online query comes first, and it is not optional.** With the mouse switched off, the dongle does not answer `0x04` at all, so the battery read would cost the full 500 ms timeout on the UI thread every poll. The dongle answers `0x03` itself, at once, whether the mouse is on or off. An offline answer returns `null`, so the tray keeps the last level, and `BatteryDevice.IsConnected()` falls back to `lastReadSucceeded` and drops the mouse.
+
+  **Verified on hardware**: an ATK Blazing Sky X1 V2 on its "8K NANO dongle-L" (`373B:11FE`). Reading 85%, not charging, 4267 mV with the mouse on. With the mouse off, `0x03` returned `[6]=0` and `0x04` returned nothing. The test frames in `DecoderTests` are those captures.
+
+  **Two specs, one per vendor id, and no product id list.** The family is large and keeps growing, and the known ids cover a fraction of it: `0x373B` `0x11FE` (verified here), `0x1085` (VXE R1 SE+ dongle), `0x1040`/`0x103F` (VXE MAD R); `0x3554` `0xF58F`/`0xF58E` (VXE R1 SE+ wired / 1K receiver), `0xF507`/`0xF508`/`0xF509` (Pulsar wired / 1K / 4K). What picks the collection out is usage page `0xFF02` / usage `0x0002` — verified here, and the collection OpenMouse names for the VXE R1 SE+ on `0x3554`. The Linux driver selects by interface 1 and 17-byte report `0x08` instead, so `ReadBattery` also rejects a collection whose reports are not 17 bytes.
+
+  **What is not verified**: that Pulsar and Kysona put the protocol on `0xFF02` / `0x0002` too. If one does not, it is simply not listed — no wrong entry, no wrong level. `0x3554` is shared by several brands, so one not named here may match; one that publishes the same page and report shape almost certainly speaks the same protocol. A wired mouse answers the same commands (per the Linux driver, untested here); with its cable and its dongle both plugged in, it appears twice.
+
+  Protocol facts come from [`libatk-rs`](https://lib.rs/crates/libatk-rs), [`madr`](https://github.com/dkbednarczyk/madr) and the Linux `hid-pulsar` driver series (v1 2026-03, v8 2026-09), which describe the same chip family. Facts only, no code.

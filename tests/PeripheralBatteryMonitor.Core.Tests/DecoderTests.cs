@@ -1,4 +1,5 @@
 using PeripheralBatteryMonitor.Providers;
+using PeripheralBatteryMonitor.Providers.Atk;
 using PeripheralBatteryMonitor.Providers.Logitech;
 using PeripheralBatteryMonitor.Providers.Razer;
 using PeripheralBatteryMonitor.Providers.Sony;
@@ -7,6 +8,71 @@ using Xunit;
 
 namespace PeripheralBatteryMonitor.Tests
 {
+    public class AtkDecoderTests
+    {
+            //Captured from an ATK Blazing Sky X1 V2 on its 8K dongle (373B:11FE).
+        private static readonly byte[] BatteryReply =
+            { 0x08, 0x04, 0x00, 0x00, 0x00, 0x02, 0x55, 0x00, 0x10, 0xAB, 0, 0, 0, 0, 0, 0, 0x37 };
+        private static readonly byte[] OnlineReply =
+            { 0x08, 0x03, 0x00, 0x00, 0x00, 0x01, 0x01, 0x35, 0x5C, 0x1D, 0, 0, 0, 0, 0, 0, 0x9A };
+        private static readonly byte[] OfflineReply =
+            { 0x08, 0x03, 0x00, 0x00, 0x00, 0x01, 0x00, 0x35, 0x5C, 0x1D, 0, 0, 0, 0, 0, 0, 0x9B };
+
+        [Fact]
+        public void BatteryRequestMatchesTheCapturedOne()
+        {
+            byte[] expected = new byte[AtkBatteryProvider.FRAME_SIZE];
+            expected[0] = 0x08;
+            expected[1] = 0x04;
+            expected[16] = 0x49;
+            Assert.Equal(expected, AtkBatteryProvider.BuildRequest(AtkBatteryProvider.COMMAND_BATTERY));
+        }
+
+        [Fact]
+        public void BatteryReply85Percent()
+        {
+            Assert.True(AtkBatteryProvider.IsReplyTo(BatteryReply, BatteryReply.Length, AtkBatteryProvider.COMMAND_BATTERY));
+            Assert.Equal(85, AtkBatteryProvider.DecodeBattery(BatteryReply));
+        }
+
+        [Fact]
+        public void OnlineAndOffline()
+        {
+            Assert.True(AtkBatteryProvider.IsReplyTo(OnlineReply, OnlineReply.Length, AtkBatteryProvider.COMMAND_MOUSE_ONLINE));
+            Assert.True(AtkBatteryProvider.DecodeOnline(OnlineReply));
+            Assert.True(AtkBatteryProvider.IsReplyTo(OfflineReply, OfflineReply.Length, AtkBatteryProvider.COMMAND_MOUSE_ONLINE));
+            Assert.False(AtkBatteryProvider.DecodeOnline(OfflineReply));
+        }
+
+        [Fact]
+        public void ReplyToAnotherCommandIsIgnored()
+        {
+            Assert.False(AtkBatteryProvider.IsReplyTo(OnlineReply, OnlineReply.Length, AtkBatteryProvider.COMMAND_BATTERY));
+        }
+
+        [Fact]
+        public void CorruptChecksumIsIgnored()
+        {
+            byte[] frame = (byte[])BatteryReply.Clone();
+            frame[6] = 0x56;
+            Assert.False(AtkBatteryProvider.IsReplyTo(frame, frame.Length, AtkBatteryProvider.COMMAND_BATTERY));
+        }
+
+        [Fact]
+        public void ShortFrameIsIgnored()
+        {
+            Assert.False(AtkBatteryProvider.IsReplyTo(BatteryReply, 16, AtkBatteryProvider.COMMAND_BATTERY));
+        }
+
+        [Fact]
+        public void LevelAbove100IsRejected()
+        {
+            byte[] frame = (byte[])BatteryReply.Clone();
+            frame[6] = 101;
+            Assert.Null(AtkBatteryProvider.DecodeBattery(frame));
+        }
+    }
+
     public class SonyDecoderTests
     {
         [Theory]

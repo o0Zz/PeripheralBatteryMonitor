@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using PeripheralBatteryMonitor.Hid;
+using PeripheralBatteryMonitor.Providers.Atk;
 using PeripheralBatteryMonitor.Providers.EightBitDo;
 using PeripheralBatteryMonitor.Providers.Logitech;
 using PeripheralBatteryMonitor.Providers.Razer;
@@ -35,6 +36,8 @@ namespace PeripheralBatteryMonitor.Providers
             Register(EightBitDoBatteryProvider.GamepadHidSpec);  //8BitDo controllers in DInput mode
             Register(EightBitDoBatteryProvider.JoystickHidSpec); //8BitDo controllers in DInput mode, joystick collection
             Register(SonyBatteryProvider.HidSpec);               //DualSense / DualSense Edge / DualShock 4 on a cable
+            Register(AtkBatteryProvider.AltHidSpec);             //ATK / VXE mouse dongles (any 0x373B product, vendor page 0xFF02)
+            Register(AtkBatteryProvider.HidSpec);                //ATK wired, Pulsar, Kysona, VXE (any 0x3554 product, vendor page 0xFF02)
         }
 
         public static void Register(HidDeviceSpec spec)
