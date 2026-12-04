@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Concurrent;
+using System.Drawing;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -9,6 +10,8 @@ namespace PeripheralBatteryMonitor
     {
             //Device, state, battery level, time left.
         private const int ColumnCount = 4;
+
+        private const int PointerGap = 20;
 
         private DeviceManager deviceManager;
         private Func<bool> hideUnknownBattery;
@@ -112,14 +115,24 @@ namespace PeripheralBatteryMonitor
             return (int)Math.Round(designPixels * (this.DeviceDpi / 96.0));
         }
 
+            //The pointer is on the taskbar when this opens, so placing the window by the pointer
+            //alone left its bottom, status strip included, under the taskbar.
         public new void Show()
         {
             base.Show();
 
-            this.Left = Cursor.Position.X - this.Width;
-            this.Top = Cursor.Position.Y - this.Height - 20;
-            
-            this.Activate();
+            Point pointer = Cursor.Position;
+            Rectangle workArea = Screen.FromPoint(pointer).WorkingArea;
+            Left = Clamp(pointer.X - Width, workArea.Left, workArea.Right - Width);
+            Top = Clamp(pointer.Y - Height - PointerGap, workArea.Top, workArea.Bottom - Height);
+
+            Activate();
+        }
+
+            //A window larger than the work area keeps its top-left corner on screen.
+        private static int Clamp(int value, int min, int max)
+        {
+            return Math.Max(min, Math.Min(value, max));
         }
 
         private void Info_Deactivate(object sender, EventArgs e)
