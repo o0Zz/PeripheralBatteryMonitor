@@ -122,10 +122,11 @@ namespace PeripheralBatteryMonitor
             //MaximumSize with a zero height turns AutoSize into "wrap at this width and grow
             //downwards", and WinForms scales it with the rest of the form.
             //
-            //Measured, not guessed: at 96 DPI the longest line is the Spanish Bluetooth Low
-            //Energy entry at 425 px -- five past the 420 this used to wrap at, which spilled
-            //that bullet onto a second line. Re-measure before shrinking it.
-        private const int WrapWidth = 600;
+            //Measured, not guessed: at 96 DPI the longest line that must not wrap is the
+            //Chinese author line at 316 px; the device bullets are all shorter since they were
+            //cut down. Only the description paragraph wraps at this width. Re-measure before
+            //shrinking it further.
+        private const int WrapWidth = 440;
 
         private static Label Paragraph(string text)
         {

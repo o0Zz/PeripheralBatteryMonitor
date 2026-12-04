@@ -31,6 +31,7 @@
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel1 = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolStripStatusLabel2 = new System.Windows.Forms.ToolStripStatusLabel();
+            this.toolStripVersion = new System.Windows.Forms.ToolStripStatusLabel();
             this.toolStripRefresh = new System.Windows.Forms.ToolStripButton();
             this.listView1 = new System.Windows.Forms.ListView();
             this.statusStrip1.SuspendLayout();
@@ -42,6 +43,7 @@
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripStatusLabel1,
             this.toolStripStatusLabel2,
+            this.toolStripVersion,
             this.toolStripRefresh});
             this.statusStrip1.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.statusStrip1.Name = "statusStrip1";
@@ -59,7 +61,16 @@
             this.toolStripStatusLabel2.Name = "toolStripStatusLabel2";
             this.toolStripStatusLabel2.Size = new System.Drawing.Size(15, 20);
             this.toolStripStatusLabel2.Text = "-";
-            // 
+            //
+            // toolStripVersion
+            //
+            // Spring takes the free width of the strip, so the version sits at the right,
+            // just before Refresh. Info sets its text.
+            this.toolStripVersion.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.toolStripVersion.Name = "toolStripVersion";
+            this.toolStripVersion.Spring = true;
+            this.toolStripVersion.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            //
             // toolStripRefresh
             //
             // On the strip the form already has, right-aligned, rather than a real Button in
@@ -125,6 +136,7 @@
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel1;
         private System.Windows.Forms.ListView listView1;
         private System.Windows.Forms.ToolStripStatusLabel toolStripStatusLabel2;
+        private System.Windows.Forms.ToolStripStatusLabel toolStripVersion;
         private System.Windows.Forms.ToolStripButton toolStripRefresh;
     }
 }

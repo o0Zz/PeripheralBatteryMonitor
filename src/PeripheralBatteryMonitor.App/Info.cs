@@ -35,6 +35,8 @@ namespace PeripheralBatteryMonitor
             this.hideUnknownBattery = hideUnknownBattery;
             this.refreshNow = refreshNow;
 
+            toolStripVersion.Text = "v" + GetType().Assembly.GetName().Version.ToString(3);
+
             menuUnpair.Click += menuUnpair_Click;
             deviceMenu.Items.Add(menuUnpair);
             deviceMenu.Opening += deviceMenu_Opening;
@@ -242,6 +244,27 @@ namespace PeripheralBatteryMonitor
                 //handler above does not fight this button.
         private void toolStripRefresh_Click(object sender, EventArgs e)
         {
+            RefreshDevices();
+        }
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.F5)
+            {
+                RefreshDevices();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
+
+            //The poll runs on this thread and can take seconds, so the list is painted with
+            //"Refreshing..." before it starts: nothing would repaint until it ended.
+        private void RefreshDevices()
+        {
+            foreach (ListViewItem item in listView1.Items)
+                item.SubItems[1].Text = Strings.Get("info.state.refreshing");
+            listView1.Update();
+
             if (refreshNow != null)
                 refreshNow();
 

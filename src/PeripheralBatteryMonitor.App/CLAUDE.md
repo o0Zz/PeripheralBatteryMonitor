@@ -18,7 +18,7 @@ Loaded when working under `src/PeripheralBatteryMonitor.App/`. Moved out of the 
 
 ## Windows
 
-Three, plus the tray icon and its context menu (Settings / Open log folder / Check for updates / Restart Bluetooth / Refresh / Exit). The update entry and its flow are described under **Self-update** in the root `CLAUDE.md`.
+Three, plus the tray icon and its context menu (Settings / Restart Bluetooth / Refresh / Exit). *Open log folder* is a button in the Settings bottom strip beside *About…*, and the update check a button beside its checkbox, described under **Self-update** in the root `CLAUDE.md`.
 
 - **`Settings`** — the main form, and the tray host. It owns `NotifyIcon`, `IconTimer` and the context menu, and is kept hidden by `SetVisibleCore` unless the user asked for it. Two group boxes, *General* and *Devices and tray icons*; a bottom strip with *About…* and *Close*. The title bar carries the three-part version. **A setting gets a grey hint line only when its name cannot say what it does** — by the author's decision every other hint was removed as noise, and only *Automatically detect new devices* kept one. **There is no OK/Cancel**: every setting is written to `HKCU` in its own `CheckedChanged` handler the moment it changes (all of them through `Settings.SaveSetting`, the one place that opens the key and is certain to close it), so there is nothing pending for a Cancel to discard, and *Close* only hides the window.
 - **`Info`** — the per-device list, shown by double-clicking the tray icon. Sizable, so the `ListView` is `Dock = Fill` and the `StatusStrip` `Dock = Bottom`. It used to be neither: the list was pinned at `(0, -3)` with a hand-fitted `416x143` — the negative Y hid its top border and the height was eyeballed to clear the status strip, landing two pixels short of it. A control with no `Dock` and no `Anchor` does not move, so dragging the window border left the list stranded at its design size. `BorderStyle = None` because the list *is* the window here, which is what the `-3` was approximating.
@@ -28,7 +28,7 @@ Three, plus the tray icon and its context menu (Settings / Open log folder / Che
 
 **Manual refresh has two entry points and one implementation.** `Settings.RefreshNow` is
 the tray menu's *Refresh* entry and the `Info` window's right-aligned *Refresh* button on
-its `StatusStrip`; both call it, so refreshing from the list also updates the tray icon and
+its `StatusStrip` (and F5 there, through `ProcessCmdKey`, since the list has the focus); both call it, so refreshing from the list also updates the tray icon and
 tooltip. It wraps `UpdateIcon` in a wait cursor — a poll is real I/O on the UI thread, a
 single GATT read alone allows itself 5 s — and then restarts `IconTimer`, so the next
 automatic poll is a full period away instead of firing seconds after the user asked for one.

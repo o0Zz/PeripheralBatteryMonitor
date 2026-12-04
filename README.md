@@ -75,7 +75,7 @@ When the application is running, right-click the battery icon in the system tray
     > A notification fires once per low-battery transition (when a device drops to ≤ 20% after being above it). It won't repeat every refresh while the device stays low.
 
 - **Your device isn't listed, or reads the wrong level**
-  - Open the log: tray icon → right-click → *Open log folder*
+  - Open the log: tray icon → right-click → *Settings* → *Open log folder*
   - Attach `log.txt` to your [issue](https://github.com/o0Zz/PeripheralBatteryMonitor/issues)
   
 ## Build from source

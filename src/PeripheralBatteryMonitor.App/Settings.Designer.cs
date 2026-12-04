@@ -22,8 +22,6 @@
             this.refreshToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.restartBluetoothToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.openLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.updateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.separatorDeviceActions = new System.Windows.Forms.ToolStripSeparator();
             this.separatorExit = new System.Windows.Forms.ToolStripSeparator();
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -33,7 +31,9 @@
             this.layoutGeneral = new System.Windows.Forms.FlowLayoutPanel();
             this.checkBoxStartup = new System.Windows.Forms.CheckBox();
             this.checkBoxNotification = new System.Windows.Forms.CheckBox();
+            this.layoutCheckUpdates = new System.Windows.Forms.FlowLayoutPanel();
             this.checkBoxCheckUpdates = new System.Windows.Forms.CheckBox();
+            this.buttonCheckUpdates = new System.Windows.Forms.Button();
             this.layoutRefreshPeriod = new System.Windows.Forms.FlowLayoutPanel();
             this.labelRefreshPeriod = new System.Windows.Forms.Label();
             this.numericUpDownRefreshPeriod = new System.Windows.Forms.NumericUpDown();
@@ -50,10 +50,12 @@
             this.layoutButtons = new System.Windows.Forms.FlowLayoutPanel();
             this.buttonClose = new System.Windows.Forms.Button();
             this.buttonAbout = new System.Windows.Forms.Button();
+            this.buttonOpenLog = new System.Windows.Forms.Button();
             this.contextMenuStrip.SuspendLayout();
             this.layoutRoot.SuspendLayout();
             this.groupGeneral.SuspendLayout();
             this.layoutGeneral.SuspendLayout();
+            this.layoutCheckUpdates.SuspendLayout();
             this.layoutRefreshPeriod.SuspendLayout();
             this.layoutLanguage.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownRefreshPeriod)).BeginInit();
@@ -76,8 +78,6 @@
             this.contextMenuStrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.contextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.settingsToolStripMenuItem,
-            this.openLogToolStripMenuItem,
-            this.updateToolStripMenuItem,
             this.separatorDeviceActions,
             this.restartBluetoothToolStripMenuItem,
             this.refreshToolStripMenuItem,
@@ -110,25 +110,6 @@
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
             this.settingsToolStripMenuItem.Text = "Settings";
             this.settingsToolStripMenuItem.Click += new System.EventHandler(this.settingsToolStripMenuItem_Click);
-            //
-            // openLogToolStripMenuItem
-            //
-            // The log is always being written, so this only has to reveal it. Reachable in one
-            // click and not hidden behind a modifier: the person who needs it is being talked
-            // through it by someone who cannot see their screen. It sits with Settings rather
-            // than with the device actions below -- it opens a folder, it does not touch a
-            // device.
-            this.openLogToolStripMenuItem.Name = "openLogToolStripMenuItem";
-            this.openLogToolStripMenuItem.Text = "Open log folder";
-            this.openLogToolStripMenuItem.Click += new System.EventHandler(this.openLogToolStripMenuItem_Click);
-            //
-            // updateToolStripMenuItem
-            //
-            // Reads "Check for updates" until a newer release is known, then "Install version
-            // X...": one entry, because the second is what the first leads to. Updater owns
-            // its text and its Click.
-            this.updateToolStripMenuItem.Name = "updateToolStripMenuItem";
-            this.updateToolStripMenuItem.Text = "Check for updates";
             //
             // separatorDeviceActions
             //
@@ -196,7 +177,7 @@
             this.layoutGeneral.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.layoutGeneral.Controls.Add(this.checkBoxStartup);
             this.layoutGeneral.Controls.Add(this.checkBoxNotification);
-            this.layoutGeneral.Controls.Add(this.checkBoxCheckUpdates);
+            this.layoutGeneral.Controls.Add(this.layoutCheckUpdates);
             this.layoutGeneral.Controls.Add(this.layoutRefreshPeriod);
             this.layoutGeneral.Controls.Add(this.layoutLanguage);
             this.layoutGeneral.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -226,15 +207,41 @@
             this.checkBoxNotification.UseVisualStyleBackColor = true;
             this.checkBoxNotification.CheckedChanged += new System.EventHandler(this.checkBoxNotification_CheckedChanged);
             //
+            // layoutCheckUpdates
+            //
+            // The checkbox and the button that runs the same check now, on one row.
+            this.layoutCheckUpdates.AutoSize = true;
+            this.layoutCheckUpdates.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.layoutCheckUpdates.Controls.Add(this.checkBoxCheckUpdates);
+            this.layoutCheckUpdates.Controls.Add(this.buttonCheckUpdates);
+            this.layoutCheckUpdates.Margin = new System.Windows.Forms.Padding(0);
+            this.layoutCheckUpdates.Name = "layoutCheckUpdates";
+            this.layoutCheckUpdates.TabIndex = 2;
+            this.layoutCheckUpdates.WrapContents = false;
+            //
             // checkBoxCheckUpdates
             //
             this.checkBoxCheckUpdates.AutoSize = true;
+            this.checkBoxCheckUpdates.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.checkBoxCheckUpdates.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
             this.checkBoxCheckUpdates.Name = "checkBoxCheckUpdates";
-            this.checkBoxCheckUpdates.TabIndex = 2;
+            this.checkBoxCheckUpdates.TabIndex = 0;
             this.checkBoxCheckUpdates.Text = "Check for updates automatically";
             this.checkBoxCheckUpdates.UseVisualStyleBackColor = true;
             this.checkBoxCheckUpdates.CheckedChanged += new System.EventHandler(this.checkBoxCheckUpdates_CheckedChanged);
+            //
+            // buttonCheckUpdates
+            //
+            // Reads "Check now" until a newer release is known, then "Install version X...".
+            // Updater owns its text and its Click.
+            this.buttonCheckUpdates.AutoSize = true;
+            this.buttonCheckUpdates.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.buttonCheckUpdates.Margin = new System.Windows.Forms.Padding(8, 0, 3, 0);
+            this.buttonCheckUpdates.Name = "buttonCheckUpdates";
+            this.buttonCheckUpdates.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.buttonCheckUpdates.TabIndex = 1;
+            this.buttonCheckUpdates.Text = "Check now";
+            this.buttonCheckUpdates.UseVisualStyleBackColor = true;
             //
             // layoutRefreshPeriod
             //
@@ -406,6 +413,7 @@
             this.layoutButtons.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.layoutButtons.Controls.Add(this.buttonClose);
             this.layoutButtons.Controls.Add(this.buttonAbout);
+            this.layoutButtons.Controls.Add(this.buttonOpenLog);
             this.layoutButtons.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.layoutButtons.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
             this.layoutButtons.Name = "layoutButtons";
@@ -433,6 +441,18 @@
             this.buttonAbout.Text = "About...";
             this.buttonAbout.UseVisualStyleBackColor = true;
             this.buttonAbout.Click += new System.EventHandler(this.buttonAbout_Click);
+            //
+            // buttonOpenLog
+            //
+            this.buttonOpenLog.AutoSize = true;
+            this.buttonOpenLog.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.buttonOpenLog.MinimumSize = new System.Drawing.Size(84, 26);
+            this.buttonOpenLog.Name = "buttonOpenLog";
+            this.buttonOpenLog.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.buttonOpenLog.TabIndex = 2;
+            this.buttonOpenLog.Text = "Open log folder";
+            this.buttonOpenLog.UseVisualStyleBackColor = true;
+            this.buttonOpenLog.Click += new System.EventHandler(this.buttonOpenLog_Click);
             //
             // Settings
             //
@@ -468,6 +488,8 @@
             this.groupGeneral.PerformLayout();
             this.layoutGeneral.ResumeLayout(false);
             this.layoutGeneral.PerformLayout();
+            this.layoutCheckUpdates.ResumeLayout(false);
+            this.layoutCheckUpdates.PerformLayout();
             this.layoutRefreshPeriod.ResumeLayout(false);
             this.layoutRefreshPeriod.PerformLayout();
             this.layoutLanguage.ResumeLayout(false);
@@ -491,8 +513,6 @@
         private System.Windows.Forms.ToolStripMenuItem refreshToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem restartBluetoothToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem settingsToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem openLogToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem updateToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator separatorDeviceActions;
         private System.Windows.Forms.ToolStripSeparator separatorExit;
         private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
@@ -501,7 +521,9 @@
         private System.Windows.Forms.FlowLayoutPanel layoutGeneral;
         private System.Windows.Forms.CheckBox checkBoxStartup;
         private System.Windows.Forms.CheckBox checkBoxNotification;
+        private System.Windows.Forms.FlowLayoutPanel layoutCheckUpdates;
         private System.Windows.Forms.CheckBox checkBoxCheckUpdates;
+        private System.Windows.Forms.Button buttonCheckUpdates;
         private System.Windows.Forms.FlowLayoutPanel layoutRefreshPeriod;
         private System.Windows.Forms.Label labelRefreshPeriod;
         private System.Windows.Forms.NumericUpDown numericUpDownRefreshPeriod;
@@ -518,5 +540,6 @@
         private System.Windows.Forms.FlowLayoutPanel layoutButtons;
         private System.Windows.Forms.Button buttonClose;
         private System.Windows.Forms.Button buttonAbout;
+        private System.Windows.Forms.Button buttonOpenLog;
     }
 }

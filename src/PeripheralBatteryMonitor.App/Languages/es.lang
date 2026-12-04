@@ -8,9 +8,6 @@ app.name = Peripheral Battery Monitor
 # ---- área de notificación ----
 tray.refresh = Actualizar
 tray.restartBluetooth = Reiniciar Bluetooth
-tray.openLog = Abrir la carpeta del registro
-tray.checkUpdates = Buscar actualizaciones
-tray.installUpdate = Instalar la versión {0}...
 tray.settings = Configuración
 tray.exit = Salir
 
@@ -43,6 +40,8 @@ settings.startup = Iniciar la aplicación al arrancar
 settings.notifications = Activar las notificaciones
 
 settings.checkUpdates = Buscar actualizaciones automáticamente
+settings.checkNow = Comprobar ahora
+settings.installUpdate = Instalar la versión {0}...
 
 settings.refresh = Intervalo de actualización:
 settings.refresh.unit = min
@@ -64,6 +63,7 @@ info.column.battery = Nivel de batería
 info.column.timeLeft = Autonomía
 info.state.connected = Conectado
 info.state.disconnected = Desconectado
+info.state.refreshing = Actualizando...
 info.lastUpdated = Última actualización:
 info.never = -
 info.timeLeft.minutes = ~{0} min
@@ -95,3 +95,4 @@ button.refresh = Actualizar
 button.ok = Aceptar
 button.close = Cerrar
 button.about = Acerca de...
+button.openLog = Abrir la carpeta del registro

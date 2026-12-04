@@ -38,7 +38,7 @@ namespace PeripheralBatteryMonitor
         {
             InitializeComponent();
 
-            updater = new Updater(components, updateToolStripMenuItem, PostFromWorker,
+            updater = new Updater(components, buttonCheckUpdates, PostFromWorker,
                                   (message, offersUpdate) => ShowBalloon(message, ToolTipIcon.Info, offersUpdate),
                                   ExitApplication);
 
@@ -225,9 +225,9 @@ namespace PeripheralBatteryMonitor
 
         /// <summary>
         /// The log is always being written, so there is nothing to generate and nothing to wait
-        /// for; this entry exists so "send me the log" need not start by reciting a path.
+        /// for; this button exists so "send me the log" need not start by reciting a path.
         /// </summary>
-        private void openLogToolStripMenuItem_Click(object sender, EventArgs e)
+        private void buttonOpenLog_Click(object sender, EventArgs e)
         {
             string path = Log.FilePath;
             try
@@ -239,7 +239,7 @@ namespace PeripheralBatteryMonitor
             catch (Exception ex)
             {
                 MessageBox.Show(this, path + "\n\n" + ex.Message,
-                    Strings.Get("tray.openLog"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Strings.Get("button.openLog"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
@@ -763,7 +763,6 @@ namespace PeripheralBatteryMonitor
 
             refreshToolStripMenuItem.Text = Strings.Get("tray.refresh");
             restartBluetoothToolStripMenuItem.Text = Strings.Get("tray.restartBluetooth");
-            openLogToolStripMenuItem.Text = Strings.Get("tray.openLog");
             updater.ApplyStrings();
             settingsToolStripMenuItem.Text = Strings.Get("tray.settings");
             exitToolStripMenuItem.Text = Strings.Get("tray.exit");
@@ -783,6 +782,7 @@ namespace PeripheralBatteryMonitor
             checkBoxHideUnknownBattery.Text = Strings.Get("settings.hideUnknown");
 
             buttonAbout.Text = Strings.Get("button.about");
+            buttonOpenLog.Text = Strings.Get("button.openLog");
             buttonClose.Text = Strings.Get("button.close");
 
                 //The one combo item whose label is translated; the rest name themselves.

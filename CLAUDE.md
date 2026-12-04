@@ -93,7 +93,7 @@ The `Info` window's *Time left* column. No device reports a remaining time, so i
 switch anywhere** — no setting, no registry value, nothing to start. It opens itself on the
 first line written (from inside the `Settings` constructor, during the first HID
 enumeration) and rolls at 1 MB keeping one previous generation. **Core owns the whole
-thing.** The tray's *Open log folder* entry only reveals the file; it generates nothing.
+thing.** The *Open log folder* button in Settings only reveals the file; it generates nothing.
 
 - **It was opt-in and that was wrong.** A checkbox, a registry DWORD, `Start`/`Stop`/`IsEnabled`
   and a guard at every call site are each a way for the log to be missing in exactly the
@@ -121,7 +121,7 @@ thing.** The tray's *Open log folder* entry only reveals the file; it generates 
 
 ### Self-update
 
-`Release` (Core root) asks `api.github.com/repos/o0Zz/PeripheralBatteryMonitor/releases/latest`, compares its tag with the running `AssemblyVersion` and downloads the `PeripheralBatteryMonitor.exe` asset. `Updater` (App) drives it: a check one minute after start and every 24 h after, a balloon when a newer release appears, and one menu entry that reads *Check for updates* until a release is known and *Install version X…* after. It is its own file so `Settings` keeps only what is genuinely its own — the checkbox and its registry value, and the balloon every notification shares — and reaches the rest through `Schedule`, `ApplyStrings` and `Install`. The design is Butler's (`C:\devutler`, `Release.cs`).
+`Release` (Core root) asks `api.github.com/repos/o0Zz/PeripheralBatteryMonitor/releases/latest`, compares its tag with the running `AssemblyVersion` and downloads the `PeripheralBatteryMonitor.exe` asset. `Updater` (App) drives it: a check one minute after start and every 24 h after, a balloon when a newer release appears, and a button beside the *Check for updates automatically* checkbox in Settings that reads *Check now* until a release is known and *Install version X…* after. It used to be a tray menu entry; it moved next to the checkbox so the whole feature sits in one place. It is its own file so `Settings` keeps only what is genuinely its own — the checkbox and its registry value, and the balloon every notification shares — and reaches the rest through `Schedule`, `ApplyStrings` and `Install`. The design is Butler's (`C:\devutler`, `Release.cs`).
 
 - **Three parts compared, not four.** CI stamps `X.Y.Z.<commits since tag>` and a tag carries only `X.Y.Z`, so the fourth part is dropped on both sides — otherwise a build of the very tag that is published reads as older than it. **A `0.0.0` build never checks**: it is a local build and has nothing to compare with.
 - **Pushing a `v*` tag ships the update.** `build.yml` publishes the GitHub Release itself, not as a draft, with the exe attached and the commit subjects since the previous `v*` tag as its text (the same recipe as Rift's `release.yml`). It has to be published: `releases/latest` ignores drafts and prereleases, so a draft would reach no one. Every user's tray offers the release within a day of the tag, so a tag is a release decision, not a build request.
@@ -130,6 +130,7 @@ thing.** The tray's *Open log folder* entry only reveals the file; it generates 
 - **Same path, so auto-start keeps working**: the `Run` value holds the exe path, and the file at that path is what changed.
 - **No `HttpClient`, no `System.Text.Json`.** `HttpWebRequest` is in `System.dll` and `DataContractJsonSerializer` in `System.Runtime.Serialization`; both are framework assemblies, so the single exe gains nothing to embed. Core lists that reference and `System.Xml` explicitly because of `DisableImplicitFrameworkReferences`. TLS 1.2 comes from the OS default, which a net48 exe gets without code.
 - **Failures are quiet unless the user asked.** A scheduled check that fails goes to the log only; a laptop offline for a day must not get a dialog. A failed install offers the release page, which is the way out when the exe sits where this user cannot write (`Program Files`).
+- **The balloon is the way to install without opening Settings**: a click on it calls `Install`.
 - **Every balloon goes through `Settings.ShowBalloon`**, which records whether the balloon on screen is the update offer, so a click on a later low-battery balloon cannot install anything. It shows on the first per-device icon when *one icon per device* hides the main one; before, every balloon in that mode was lost.
 
 ## Where the rest lives

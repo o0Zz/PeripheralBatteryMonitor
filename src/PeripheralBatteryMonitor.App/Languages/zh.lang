@@ -8,9 +8,6 @@ app.name = Peripheral Battery Monitor
 # ---- 系统托盘 ----
 tray.refresh = 刷新
 tray.restartBluetooth = 重启蓝牙
-tray.openLog = 打开日志文件夹
-tray.checkUpdates = 检查更新
-tray.installUpdate = 安装版本 {0}...
 tray.settings = 设置
 tray.exit = 退出
 
@@ -43,6 +40,8 @@ settings.startup = 开机时启动应用
 settings.notifications = 启用低电量通知
 
 settings.checkUpdates = 自动检查更新
+settings.checkNow = 立即检查
+settings.installUpdate = 安装版本 {0}...
 
 settings.refresh = 刷新间隔：
 settings.refresh.unit = 分钟
@@ -64,6 +63,7 @@ info.column.battery = 电量
 info.column.timeLeft = 剩余时间
 info.state.connected = 已连接
 info.state.disconnected = 已断开
+info.state.refreshing = 正在刷新...
 info.lastUpdated = 上次更新：
 info.never = -
 info.timeLeft.minutes = 约 {0} 分钟
@@ -95,3 +95,4 @@ button.refresh = 刷新
 button.ok = 确定
 button.close = 关闭
 button.about = 关于...
+button.openLog = 打开日志文件夹

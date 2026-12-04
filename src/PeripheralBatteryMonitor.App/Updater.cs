@@ -26,7 +26,7 @@ namespace PeripheralBatteryMonitor
 
         private static readonly Version CurrentVersion = typeof(Updater).Assembly.GetName().Version;
 
-        private readonly ToolStripMenuItem menuItem;
+        private readonly Button button;
         private readonly Action<Action> postFromWorker;
         private readonly Action<string, bool> showBalloon;
         private readonly Action exitApplication;
@@ -36,17 +36,17 @@ namespace PeripheralBatteryMonitor
         private Release available = null;
 
         /// <param name="showBalloon">The message, and whether a click on it should <see cref="Install"/>.</param>
-        public Updater(IContainer components, ToolStripMenuItem menuItem, Action<Action> postFromWorker,
+        public Updater(IContainer components, Button button, Action<Action> postFromWorker,
                        Action<string, bool> showBalloon, Action exitApplication)
         {
-            this.menuItem = menuItem;
+            this.button = button;
             this.postFromWorker = postFromWorker;
             this.showBalloon = showBalloon;
             this.exitApplication = exitApplication;
 
             timer = new System.Windows.Forms.Timer(components);
             timer.Tick += Timer_Tick;
-            menuItem.Click += MenuItem_Click;
+            button.Click += Button_Click;
         }
 
         public static void DeleteLeftoverLater()
@@ -70,9 +70,9 @@ namespace PeripheralBatteryMonitor
 
         public void ApplyStrings()
         {
-            menuItem.Text = available == null
-                ? Strings.Get("tray.checkUpdates")
-                : Strings.Format("tray.installUpdate", available.Version);
+            button.Text = available == null
+                ? Strings.Get("settings.checkNow")
+                : Strings.Format("settings.installUpdate", available.Version);
         }
 
         private void Timer_Tick(object sender, EventArgs e)
@@ -81,7 +81,7 @@ namespace PeripheralBatteryMonitor
             Check(false);
         }
 
-        private void MenuItem_Click(object sender, EventArgs e)
+        private void Button_Click(object sender, EventArgs e)
         {
             if (available != null)
                 Install();
@@ -145,7 +145,7 @@ namespace PeripheralBatteryMonitor
             }
 
                 //The daily check finds the same release every day until it is installed; one
-                //balloon for it is enough, and the menu entry keeps offering it.
+                //balloon for it is enough, and the Settings button keeps offering it.
             bool alreadyOffered = available != null && available.Version == found.Version;
             available = found;
             ApplyStrings();
@@ -226,7 +226,7 @@ namespace PeripheralBatteryMonitor
         private void SetBusy(bool value)
         {
             busy = value;
-            menuItem.Enabled = !value;
+            button.Enabled = !value;
         }
 
         private static void ShowMessage(string message, MessageBoxIcon icon)
