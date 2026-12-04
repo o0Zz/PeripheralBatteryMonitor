@@ -95,11 +95,30 @@ jobs:
           path: ${{ env.OUTPUT_DIR }}/PeripheralBatteryMonitor.exe
           if-no-files-found: error
 
-      - name: Draft GitHub Release
+      # The release text is every commit since the previous v* tag (all of them for
+      # the first one), one subject per line.
+      - name: Release notes
+        if: github.ref_type == 'tag'
+        id: notes
+        shell: bash
+        run: |
+          prev=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "$GITHUB_REF_NAME^" 2>/dev/null || true)
+          {
+            echo 'body<<PBM_NOTES_END'
+            echo '# Changelog'
+            echo
+            git log --no-merges --format='- %s' "${prev:+$prev..}$GITHUB_REF_NAME"
+            echo 'PBM_NOTES_END'
+          } >> "$GITHUB_OUTPUT"
+
+      # Published, not a draft: the in-app updater reads releases/latest, which
+      # ignores drafts, so pushing the tag is what ships the update.
+      - name: GitHub Release
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v3
         with:
-          draft: true
+          draft: false
           name: ${{ github.ref_name }}
           tag_name: ${{ github.ref_name }}
+          body: ${{ steps.notes.outputs.body }}
           files: ${{ env.OUTPUT_DIR }}/PeripheralBatteryMonitor.exe
