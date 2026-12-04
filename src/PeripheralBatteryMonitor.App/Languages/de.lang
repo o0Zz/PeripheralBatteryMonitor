@@ -9,6 +9,8 @@ app.name = Peripheral Battery Monitor
 tray.refresh = Aktualisieren
 tray.restartBluetooth = Bluetooth neu starten
 tray.openLog = Protokollordner öffnen
+tray.checkUpdates = Nach Updates suchen
+tray.installUpdate = Version {0} installieren...
 tray.settings = Einstellungen
 tray.exit = Beenden
 
@@ -22,6 +24,15 @@ notify.bluetoothRestart.started = Bluetooth wird neu gestartet. Das Funkmodul bl
 notify.bluetoothRestart.done = Bluetooth neu gestartet.
 notify.bluetoothRestart.failed = Bluetooth konnte nicht neu gestartet werden.\n{0}
 
+notify.update.available = Version {0} ist verfügbar. Zum Installieren hier klicken.
+notify.update.downloading = Version {0} wird heruntergeladen...
+update.confirm = Version {0} jetzt installieren?\nSie verwenden Version {1}. Die Anwendung wird beendet und startet von selbst neu.
+update.upToDate = Sie verwenden die neueste Version ({0}).
+update.devBuild = Dies ist eine Entwicklungsversion. Es gibt kein Release, mit dem sie verglichen werden kann.
+update.checkFailed = Die Suche nach Updates ist fehlgeschlagen.\n{0}
+update.installFailed = Das Update konnte nicht installiert werden.\n{0}\n\nStattdessen die Download-Seite öffnen?
+update.restartFailed = Das Update ist installiert, aber die Anwendung konnte nicht neu starten.\n{0}\nBitte von Hand neu starten.
+
 # ---- Fenster „Einstellungen“ ----
 settings.title = Peripheral Battery Monitor
 settings.group.general = Allgemein
@@ -32,6 +43,9 @@ settings.startup.hint = Startet mit Windows, direkt in den Infobereich. Standard
 
 settings.notifications = Benachrichtigungen aktivieren
 settings.notifications.hint = Zeigt einmal eine Sprechblase, sobald ein Gerät auf 20 % oder weniger fällt – nicht bei jeder Aktualisierung, solange es dort bleibt.
+
+settings.checkUpdates = Automatisch nach Updates suchen
+settings.checkUpdates.hint = Fragt einmal täglich bei GitHub nach, ob eine neuere Version veröffentlicht wurde, und bietet die Installation an. Ohne Rückfrage wird nichts installiert.
 
 settings.refresh = Aktualisierungsintervall:
 settings.refresh.unit = Min.

@@ -42,13 +42,13 @@ dotnet build PeripheralBatteryMonitor.sln -c Release
 
 `PeripheralBatteryMonitor.Core` referencing `System.Windows.Forms`, `System.Drawing` or any UI package is a **build-breaking error**, enforced by `GuardCoreHasNoUiDependencies` in `PeripheralBatteryMonitor.Core.csproj` (`PBM0001`). Core also sets `DisableImplicitFrameworkReferences` and lists what it needs, so the boundary is real rather than nominal. A battery level crosses as an `int`; a tray `Icon` is picked in `Settings.GetIconForBatteryLevel` and never travels the other way.
 
-Both projects use root namespace `PeripheralBatteryMonitor`. The files at Core's root are in that namespace, which is why the App does not `using` anything to reach Core: everything it touches lives there. The root is the assembly's public API and the compiler now says so — App references exactly `BatteryDevice`, `DeviceManager`, `IDeviceNotification`, `DiagnosticReport` and `Diagnostics.Log`, while `HidDeviceSource` is `internal` because only `DeviceManager` drives it. The folders below carry `PeripheralBatteryMonitor.Contracts`, `.Diagnostics`, `.Hid` and `.Providers` (plus `.Providers.<Vendor>`).
+Both projects use root namespace `PeripheralBatteryMonitor`. The files at Core's root are in that namespace, which is why the App does not `using` anything to reach Core: everything it touches lives there. The root is the assembly's public API and the compiler now says so — App references exactly `BatteryDevice`, `DeviceManager`, `IDeviceNotification`, `DiagnosticReport`, `Release` and `Diagnostics.Log`, while `HidDeviceSource` is `internal` because only `DeviceManager` drives it. The folders below carry `PeripheralBatteryMonitor.Contracts`, `.Diagnostics`, `.Hid` and `.Providers` (plus `.Providers.<Vendor>`).
 
 ## Architecture
 
 The app is a **single-form WinForms tray application**. The form is created but kept hidden — `Settings.SetVisibleCore` suppresses visibility unless the user explicitly opens it from the tray menu. The form's job is to host the `NotifyIcon` and a `Timer` that drives polling.
 
-`Program.Main` owns the session-local `Local\o0Zz.PeripheralBatteryMonitor` mutex for the full message-loop lifetime. A later launch exits before constructing a form, so repeatedly opening the executable cannot create duplicate tray hosts. Keep this before `EmbeddedAssemblies.Install` / `Run`: it depends only on the framework and must reject the duplicate before application state is initialised.
+`Program.Main` owns the session-local `Local\o0Zz.PeripheralBatteryMonitor` mutex for the full message-loop lifetime. A later launch exits before constructing a form, so repeatedly opening the executable cannot create duplicate tray hosts. The one exception is a launch with `--updated`, which waits for the mutex instead — see **Self-update**. Keep this before `EmbeddedAssemblies.Install` / `Run`: it depends only on the framework and must reject the duplicate before application state is initialised.
 
 Three layers, all in namespace `PeripheralBatteryMonitor`; the first two are the App project, the third is Core:
 
@@ -68,6 +68,7 @@ All user settings live in the registry under **`HKCU\SOFTWARE\PeripheralBatteryM
 - `IntervalMin` (DWORD, default 5) — polling interval in minutes; `numericUpDownRefreshPeriod` writes this and reconfigures `IconTimer.Interval` live.
 **The diagnostic log is not a setting and deliberately has none.** See **Diagnostics** below; there is nothing about it in the registry, and Core still never touches the registry at all.
 - `NotificationEnabled` (DWORD, default 1).
+- `CheckForUpdates` (DWORD, default 1) — the daily GitHub release check. See **Self-update** below.
 - `AutomaticDetectionEnabled` (DWORD, default 0) — drives `DeviceManager.scan(scanForEver)`. Bluetooth watchers only; HID discovery always re-runs each tick since it is a local setupapi walk, not a radio scan.
 - `OneIconPerDevice` (DWORD, default 0) — one tray icon per device instead of a single lowest-battery icon.
 - `HideUnknownBattery` (DWORD, default 0) — skip devices whose level is still `-1`.
@@ -106,6 +107,19 @@ thing.** The tray's *Open log folder* entry only reveals the file; it generates 
   before `EmbeddedAssemblies.Install` and so before any Core type loads. Two Windows users
   get separate sessions *and* separate `%LOCALAPPDATA%`. Changing that mutex to `Global\`
   would mean revisiting this.
+
+### Self-update
+
+`Release` (Core root) asks `api.github.com/repos/o0Zz/PeripheralBatteryMonitor/releases/latest`, compares its tag with the running `AssemblyVersion` and downloads the `PeripheralBatteryMonitor.exe` asset. `Updater` (App) drives it: a check one minute after start and every 24 h after, a balloon when a newer release appears, and one menu entry that reads *Check for updates* until a release is known and *Install version X…* after. It is its own file so `Settings` keeps only what is genuinely its own — the checkbox and its registry value, and the balloon every notification shares — and reaches the rest through `Schedule`, `ApplyStrings` and `Install`. The design is Butler's (`C:\devutler`, `Release.cs`).
+
+- **Three parts compared, not four.** CI stamps `X.Y.Z.<commits since tag>` and a tag carries only `X.Y.Z`, so the fourth part is dropped on both sides — otherwise a build of the very tag that is published reads as older than it. **A `0.0.0` build never checks**: it is a local build and has nothing to compare with.
+- **Only published releases count.** CI creates releases as drafts and `releases/latest` ignores drafts and prereleases, so users see an update when the author publishes, not when CI finishes.
+- **The swap.** A running exe cannot be overwritten but can be renamed: the download goes to `exe.new`, is checked (PE header, then the `sha256:` digest GitHub publishes per asset when present), the running exe moves to `exe.old`, `exe.new` moves into place. The new process is started with `--updated` and this one exits through the same path as *Exit*. `Updater.DeleteLeftoverLater` deletes `exe.old` ten seconds after any start — the old file stays locked for a moment after its process has gone.
+- **`--updated` is the one exception to the single-instance mutex.** `Program.Main` waits up to 30 s for the mutex instead of quitting, because the old tray is still exiting. The old process never calls `ReleaseMutex`, so the wait ends in `AbandonedMutexException`, which is the success case. This keeps the single-log-writer guarantee in **Diagnostics**: the new process still owns the mutex before any Core type loads.
+- **Same path, so auto-start keeps working**: the `Run` value holds the exe path, and the file at that path is what changed.
+- **No `HttpClient`, no `System.Text.Json`.** `HttpWebRequest` is in `System.dll` and `DataContractJsonSerializer` in `System.Runtime.Serialization`; both are framework assemblies, so the single exe gains nothing to embed. Core lists that reference and `System.Xml` explicitly because of `DisableImplicitFrameworkReferences`. TLS 1.2 comes from the OS default, which a net48 exe gets without code.
+- **Failures are quiet unless the user asked.** A scheduled check that fails goes to the log only; a laptop offline for a day must not get a dialog. A failed install offers the release page, which is the way out when the exe sits where this user cannot write (`Program Files`).
+- **Every balloon goes through `Settings.ShowBalloon`**, which records whether the balloon on screen is the update offer, so a click on a later low-battery balloon cannot install anything. It shows on the first per-device icon when *one icon per device* hides the main one; before, every balloon in that mode was lost.
 
 ## Where the rest lives
 

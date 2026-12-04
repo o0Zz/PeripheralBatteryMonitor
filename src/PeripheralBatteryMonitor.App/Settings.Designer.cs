@@ -23,6 +23,7 @@
             this.restartBluetoothToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.openLogToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.updateToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.separatorDeviceActions = new System.Windows.Forms.ToolStripSeparator();
             this.separatorExit = new System.Windows.Forms.ToolStripSeparator();
             this.exitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -34,6 +35,8 @@
             this.hintStartup = new System.Windows.Forms.Label();
             this.checkBoxNotification = new System.Windows.Forms.CheckBox();
             this.hintNotification = new System.Windows.Forms.Label();
+            this.checkBoxCheckUpdates = new System.Windows.Forms.CheckBox();
+            this.hintCheckUpdates = new System.Windows.Forms.Label();
             this.layoutRefreshPeriod = new System.Windows.Forms.FlowLayoutPanel();
             this.labelRefreshPeriod = new System.Windows.Forms.Label();
             this.numericUpDownRefreshPeriod = new System.Windows.Forms.NumericUpDown();
@@ -73,6 +76,7 @@
             this.NotifyIcon.Text = "Peripheral Battery Monitor";
             this.NotifyIcon.Visible = true;
             this.NotifyIcon.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.NotifyIcon_MouseDoubleClick);
+            this.NotifyIcon.BalloonTipClicked += new System.EventHandler(this.NotifyIcon_BalloonTipClicked);
             //
             // contextMenuStrip
             //
@@ -80,6 +84,7 @@
             this.contextMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.settingsToolStripMenuItem,
             this.openLogToolStripMenuItem,
+            this.updateToolStripMenuItem,
             this.separatorDeviceActions,
             this.restartBluetoothToolStripMenuItem,
             this.refreshToolStripMenuItem,
@@ -123,6 +128,14 @@
             this.openLogToolStripMenuItem.Name = "openLogToolStripMenuItem";
             this.openLogToolStripMenuItem.Text = "Open log folder";
             this.openLogToolStripMenuItem.Click += new System.EventHandler(this.openLogToolStripMenuItem_Click);
+            //
+            // updateToolStripMenuItem
+            //
+            // Reads "Check for updates" until a newer release is known, then "Install version
+            // X...": one entry, because the second is what the first leads to. Updater owns
+            // its text and its Click.
+            this.updateToolStripMenuItem.Name = "updateToolStripMenuItem";
+            this.updateToolStripMenuItem.Text = "Check for updates";
             //
             // separatorDeviceActions
             //
@@ -192,6 +205,8 @@
             this.layoutGeneral.Controls.Add(this.hintStartup);
             this.layoutGeneral.Controls.Add(this.checkBoxNotification);
             this.layoutGeneral.Controls.Add(this.hintNotification);
+            this.layoutGeneral.Controls.Add(this.checkBoxCheckUpdates);
+            this.layoutGeneral.Controls.Add(this.hintCheckUpdates);
             this.layoutGeneral.Controls.Add(this.layoutRefreshPeriod);
             this.layoutGeneral.Controls.Add(this.hintRefreshPeriod);
             this.layoutGeneral.Controls.Add(this.layoutLanguage);
@@ -241,6 +256,25 @@
             this.hintNotification.Name = "hintNotification";
             this.hintNotification.Text = "Show a balloon once each time a device drops to 20% or below, not on every refresh while it stays there.";
             //
+            // checkBoxCheckUpdates
+            //
+            this.checkBoxCheckUpdates.AutoSize = true;
+            this.checkBoxCheckUpdates.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.checkBoxCheckUpdates.Name = "checkBoxCheckUpdates";
+            this.checkBoxCheckUpdates.TabIndex = 2;
+            this.checkBoxCheckUpdates.Text = "Check for updates automatically";
+            this.checkBoxCheckUpdates.UseVisualStyleBackColor = true;
+            this.checkBoxCheckUpdates.CheckedChanged += new System.EventHandler(this.checkBoxCheckUpdates_CheckedChanged);
+            //
+            // hintCheckUpdates
+            //
+            this.hintCheckUpdates.AutoSize = true;
+            this.hintCheckUpdates.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.hintCheckUpdates.Margin = new System.Windows.Forms.Padding(20, 0, 3, 10);
+            this.hintCheckUpdates.MaximumSize = new System.Drawing.Size(400, 0);
+            this.hintCheckUpdates.Name = "hintCheckUpdates";
+            this.hintCheckUpdates.Text = "Ask GitHub once a day whether a newer version is published, and offer to install it. Nothing is installed without asking.";
+            //
             // layoutRefreshPeriod
             //
             this.layoutRefreshPeriod.AutoSize = true;
@@ -250,7 +284,7 @@
             this.layoutRefreshPeriod.Controls.Add(this.labelRefreshUnit);
             this.layoutRefreshPeriod.Margin = new System.Windows.Forms.Padding(0);
             this.layoutRefreshPeriod.Name = "layoutRefreshPeriod";
-            this.layoutRefreshPeriod.TabIndex = 2;
+            this.layoutRefreshPeriod.TabIndex = 3;
             this.layoutRefreshPeriod.WrapContents = false;
             //
             // labelRefreshPeriod
@@ -318,7 +352,7 @@
             this.layoutLanguage.Controls.Add(this.comboBoxLanguage);
             this.layoutLanguage.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
             this.layoutLanguage.Name = "layoutLanguage";
-            this.layoutLanguage.TabIndex = 3;
+            this.layoutLanguage.TabIndex = 4;
             this.layoutLanguage.WrapContents = false;
             //
             // labelLanguage
@@ -535,6 +569,7 @@
         private System.Windows.Forms.ToolStripMenuItem restartBluetoothToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem settingsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem openLogToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem updateToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator separatorDeviceActions;
         private System.Windows.Forms.ToolStripSeparator separatorExit;
         private System.Windows.Forms.ToolStripMenuItem exitToolStripMenuItem;
@@ -545,6 +580,8 @@
         private System.Windows.Forms.Label hintStartup;
         private System.Windows.Forms.CheckBox checkBoxNotification;
         private System.Windows.Forms.Label hintNotification;
+        private System.Windows.Forms.CheckBox checkBoxCheckUpdates;
+        private System.Windows.Forms.Label hintCheckUpdates;
         private System.Windows.Forms.FlowLayoutPanel layoutRefreshPeriod;
         private System.Windows.Forms.Label labelRefreshPeriod;
         private System.Windows.Forms.NumericUpDown numericUpDownRefreshPeriod;

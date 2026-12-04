@@ -10,13 +10,18 @@ namespace PeripheralBatteryMonitor
     {
         private const string SingleInstanceMutex = @"Local\o0Zz.PeripheralBatteryMonitor";
 
+        /// <summary>Passed by the previous version to the one that just replaced it.</summary>
+        internal const string UpdatedArgument = "--updated";
+
+        private static readonly TimeSpan PreviousVersionExitTimeout = TimeSpan.FromSeconds(30);
+
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
             bool isFirstInstance;
             using (Mutex mutex = new Mutex(true, SingleInstanceMutex, out isFirstInstance))
             {
-                if (!isFirstInstance)
+                if (!isFirstInstance && !(Array.IndexOf(args, UpdatedArgument) >= 0 && WaitForPreviousVersion(mutex)))
                     return;
 
                 EmbeddedAssemblies.Install();
@@ -24,6 +29,23 @@ namespace PeripheralBatteryMonitor
 
                     //Held for the complete message-loop lifetime, though otherwise unused.
                 GC.KeepAlive(mutex);
+            }
+        }
+
+        /// <summary>
+        /// The previous version starts this one and then exits, so it is still holding the
+        /// mutex for a moment. It never releases it explicitly -- the handle is closed on exit --
+        /// which Windows reports to the next owner as abandoned.
+        /// </summary>
+        private static bool WaitForPreviousVersion(Mutex mutex)
+        {
+            try
+            {
+                return mutex.WaitOne(PreviousVersionExitTimeout);
+            }
+            catch (AbandonedMutexException)
+            {
+                return true;
             }
         }
 

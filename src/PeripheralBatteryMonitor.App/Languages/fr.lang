@@ -9,6 +9,8 @@ app.name = Peripheral Battery Monitor
 tray.refresh = Actualiser
 tray.restartBluetooth = Redémarrer le Bluetooth
 tray.openLog = Ouvrir le dossier du journal
+tray.checkUpdates = Rechercher des mises à jour
+tray.installUpdate = Installer la version {0}...
 tray.settings = Paramètres
 tray.exit = Quitter
 
@@ -22,6 +24,15 @@ notify.bluetoothRestart.started = Redémarrage du Bluetooth. La radio est étein
 notify.bluetoothRestart.done = Bluetooth redémarré.
 notify.bluetoothRestart.failed = Impossible de redémarrer le Bluetooth.\n{0}
 
+notify.update.available = La version {0} est disponible. Cliquez ici pour l'installer.
+notify.update.downloading = Téléchargement de la version {0}...
+update.confirm = Installer la version {0} maintenant ?\nVous utilisez la version {1}. L'application se ferme et redémarre d'elle-même.
+update.upToDate = Vous utilisez la dernière version ({0}).
+update.devBuild = Ceci est une version de développement. Il n'y a aucune version publiée à laquelle la comparer.
+update.checkFailed = Impossible de rechercher des mises à jour.\n{0}
+update.installFailed = Impossible d'installer la mise à jour.\n{0}\n\nOuvrir plutôt la page de téléchargement ?
+update.restartFailed = La mise à jour est installée, mais l'application n'a pas pu redémarrer.\n{0}\nRelancez-la à la main.
+
 # ---- fenêtre Paramètres ----
 settings.title = Peripheral Battery Monitor
 settings.group.general = Général
@@ -32,6 +43,9 @@ settings.startup.hint = Démarre avec Windows, directement dans la zone de notif
 
 settings.notifications = Activer les notifications
 settings.notifications.hint = Affiche une infobulle chaque fois qu'un périphérique passe à 20 % ou moins, et non à chaque actualisation tant qu'il y reste.
+
+settings.checkUpdates = Rechercher automatiquement les mises à jour
+settings.checkUpdates.hint = Demande une fois par jour à GitHub si une version plus récente est publiée, et propose de l'installer. Rien n'est installé sans votre accord.
 
 settings.refresh = Période d'actualisation :
 settings.refresh.unit = min

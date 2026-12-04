@@ -23,18 +23,24 @@ namespace PeripheralBatteryMonitor
         private const int BluetoothRestartDowntimeMs = 5000;
 
         private DeviceManager deviceManager = null;
+        private readonly Updater updater;
         private Info infoForm = null;
         private bool UserClose = false;
         private bool UserShow = false;
         private bool isInitializing = true;
         private bool updatingIcon = false;
         private bool restartingBluetooth = false;
+        private bool balloonOffersUpdate = false;
         private Dictionary<string, NotifyIcon> deviceIcons = new Dictionary<string, NotifyIcon>();
         private Dictionary<string, bool> deviceLowBatteryNotificationDone = new Dictionary<string, bool>();
 
         public Settings()
         {
             InitializeComponent();
+
+            updater = new Updater(components, updateToolStripMenuItem, PostFromWorker,
+                                  (message, offersUpdate) => ShowBalloon(message, ToolTipIcon.Info, offersUpdate),
+                                  ExitApplication);
 
             IntPtr _ = this.Handle;
 
@@ -53,6 +59,7 @@ namespace PeripheralBatteryMonitor
                 checkBoxScanForEver.Checked = ((int)rk.GetValue("AutomaticDetectionEnabled", 0)) != 0;
                 checkBoxOneIconPerDevice.Checked = ((int)rk.GetValue("OneIconPerDevice", 0)) != 0;
                 checkBoxHideUnknownBattery.Checked = ((int)rk.GetValue("HideUnknownBattery", 0)) != 0;
+                checkBoxCheckUpdates.Checked = ((int)rk.GetValue("CheckForUpdates", 1)) != 0;
 
                 FillLanguages(Convert.ToString(rk.GetValue("Language", "")));
             }
@@ -71,6 +78,9 @@ namespace PeripheralBatteryMonitor
 
             IconTimer.Interval = ((int)numericUpDownRefreshPeriod.Value) * 60 * 1000;
             IconTimer.Start();
+
+            updater.Schedule(checkBoxCheckUpdates.Checked);
+            Updater.DeleteLeftoverLater();
 
             UpdateIcon();
 
@@ -267,11 +277,10 @@ namespace PeripheralBatteryMonitor
                 //it at the end; the failure path below does it by hand.
             IconTimer.Stop();
 
-            NotifyIcon.ShowBalloonTip(300, Strings.Get("app.name"), Strings.Format("notify.bluetoothRestart.started", BluetoothRestartDowntimeMs / 1000), ToolTipIcon.Info);
+            ShowBalloon(Strings.Format("notify.bluetoothRestart.started", BluetoothRestartDowntimeMs / 1000), ToolTipIcon.Info);
 
                 //Sleeping the downtime on this thread would freeze the tray icon and its menu
-                //and have Windows declare the app hung. Completion returns through BeginInvoke;
-                //the constructor forces the handle so that is safe from a worker.
+                //and have Windows declare the app hung.
             ThreadPool.QueueUserWorkItem(delegate
             {
                 Exception failure = null;
@@ -284,16 +293,24 @@ namespace PeripheralBatteryMonitor
                     failure = error;
                 }
 
-                    //Exit is reachable during the downtime, and posting to a dead form would
-                    //throw on a thread where nothing catches it.
-                try
-                {
-                    if (!IsDisposed)
-                        BeginInvoke(new Action<Exception>(BluetoothRestartFinished), failure);
-                }
-                catch (ObjectDisposedException) { }
-                catch (InvalidOperationException) { }
+                PostFromWorker(() => BluetoothRestartFinished(failure));
             });
+        }
+
+        /// <summary>
+        /// Exit is reachable while a worker runs, and posting to a dead form would throw on a
+        /// thread where nothing catches it. The constructor forces the handle, so posting is
+        /// otherwise always safe.
+        /// </summary>
+        private void PostFromWorker(Action action)
+        {
+            try
+            {
+                if (!IsDisposed)
+                    BeginInvoke(action);
+            }
+            catch (ObjectDisposedException) { }
+            catch (InvalidOperationException) { }
         }
 
         private void BluetoothRestartFinished(Exception failure)
@@ -314,7 +331,7 @@ namespace PeripheralBatteryMonitor
             deviceManager.stopScan();
             deviceManager.scan(checkBoxScanForEver.Checked);
 
-            NotifyIcon.ShowBalloonTip(300, Strings.Get("app.name"), Strings.Get("notify.bluetoothRestart.done"), ToolTipIcon.Info);
+            ShowBalloon(Strings.Get("notify.bluetoothRestart.done"), ToolTipIcon.Info);
 
             RefreshNow();
         }
@@ -329,7 +346,7 @@ namespace PeripheralBatteryMonitor
         /// A faulted WinRT task arrives as an AggregateException, whose own Message is a sentence
         /// about aggregate exceptions rather than about Bluetooth.
         /// </summary>
-        private static string DescribeFailure(Exception error)
+        internal static string DescribeFailure(Exception error)
         {
             AggregateException aggregate = error as AggregateException;
             if (aggregate != null)
@@ -499,6 +516,7 @@ namespace PeripheralBatteryMonitor
                     icon = new NotifyIcon(this.components);
                     icon.ContextMenuStrip = this.contextMenuStrip;
                     icon.MouseDoubleClick += this.NotifyIcon_MouseDoubleClick;
+                    icon.BalloonTipClicked += this.NotifyIcon_BalloonTipClicked;
                     icon.Visible = true;
                     deviceIcons[kv.Key] = icon;
                 }
@@ -559,10 +577,42 @@ namespace PeripheralBatteryMonitor
         public void Notify(string message, ToolTipIcon icon = ToolTipIcon.Info)
         {
             if (checkBoxNotification.Checked)
-                NotifyIcon.ShowBalloonTip(300, Strings.Get("app.name"), message, icon);
+                ShowBalloon(message, icon);
+        }
+
+        /// <summary>
+        /// Every balloon goes through here, so <see cref="balloonOffersUpdate"/> always describes
+        /// the one on screen: a click on a later low-battery balloon must not install anything.
+        /// </summary>
+        private void ShowBalloon(string message, ToolTipIcon icon, bool offersUpdate = false)
+        {
+            balloonOffersUpdate = offersUpdate;
+            BalloonHost().ShowBalloonTip(300, Strings.Get("app.name"), message, icon);
+        }
+
+        /// <summary>One icon per device hides the main icon, and a hidden icon shows no balloon.</summary>
+        private NotifyIcon BalloonHost()
+        {
+            if (!NotifyIcon.Visible)
+            {
+                foreach (NotifyIcon icon in deviceIcons.Values)
+                    return icon;
+            }
+            return NotifyIcon;
+        }
+
+        private void NotifyIcon_BalloonTipClicked(object sender, EventArgs e)
+        {
+            if (balloonOffersUpdate)
+                updater.Install();
         }
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ExitApplication();
+        }
+
+        private void ExitApplication()
         {
             infoForm.Close();
 
@@ -713,6 +763,7 @@ namespace PeripheralBatteryMonitor
             refreshToolStripMenuItem.Text = Strings.Get("tray.refresh");
             restartBluetoothToolStripMenuItem.Text = Strings.Get("tray.restartBluetooth");
             openLogToolStripMenuItem.Text = Strings.Get("tray.openLog");
+            updater.ApplyStrings();
             settingsToolStripMenuItem.Text = Strings.Get("tray.settings");
             exitToolStripMenuItem.Text = Strings.Get("tray.exit");
 
@@ -721,6 +772,8 @@ namespace PeripheralBatteryMonitor
             hintStartup.Text = Strings.Get("settings.startup.hint");
             checkBoxNotification.Text = Strings.Get("settings.notifications");
             hintNotification.Text = Strings.Get("settings.notifications.hint");
+            checkBoxCheckUpdates.Text = Strings.Get("settings.checkUpdates");
+            hintCheckUpdates.Text = Strings.Get("settings.checkUpdates.hint");
             labelRefreshPeriod.Text = Strings.Get("settings.refresh");
             labelRefreshUnit.Text = Strings.Get("settings.refresh.unit");
             hintRefreshPeriod.Text = Strings.Get("settings.refresh.hint");
@@ -753,6 +806,14 @@ namespace PeripheralBatteryMonitor
 
             SaveSetting("HideUnknownBattery", checkBoxHideUnknownBattery.Checked ? 1 : 0);
             UpdateIcon();
+        }
+
+        private void checkBoxCheckUpdates_CheckedChanged(object sender, EventArgs e)
+        {
+            if (isInitializing) return;
+
+            SaveSetting("CheckForUpdates", checkBoxCheckUpdates.Checked ? 1 : 0);
+            updater.Schedule(checkBoxCheckUpdates.Checked);
         }
     }
 

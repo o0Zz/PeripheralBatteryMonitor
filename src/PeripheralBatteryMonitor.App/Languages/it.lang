@@ -9,6 +9,8 @@ app.name = Peripheral Battery Monitor
 tray.refresh = Aggiorna
 tray.restartBluetooth = Riavvia il Bluetooth
 tray.openLog = Apri la cartella del log
+tray.checkUpdates = Cerca aggiornamenti
+tray.installUpdate = Installa la versione {0}...
 tray.settings = Impostazioni
 tray.exit = Esci
 
@@ -22,6 +24,15 @@ notify.bluetoothRestart.started = Riavvio del Bluetooth. La radio resta spenta p
 notify.bluetoothRestart.done = Bluetooth riavviato.
 notify.bluetoothRestart.failed = Impossibile riavviare il Bluetooth.\n{0}
 
+notify.update.available = È disponibile la versione {0}. Fai clic qui per installarla.
+notify.update.downloading = Download della versione {0} in corso...
+update.confirm = Installare ora la versione {0}?\nStai usando la versione {1}. L'applicazione si chiude e si riavvia da sola.
+update.upToDate = Stai usando la versione più recente ({0}).
+update.devBuild = Questa è una versione di sviluppo. Non c'è alcuna release con cui confrontarla.
+update.checkFailed = Impossibile cercare gli aggiornamenti.\n{0}
+update.installFailed = Impossibile installare l'aggiornamento.\n{0}\n\nAprire invece la pagina di download?
+update.restartFailed = L'aggiornamento è installato, ma l'applicazione non è riuscita a riavviarsi.\n{0}\nAvviala di nuovo a mano.
+
 # ---- finestra Impostazioni ----
 settings.title = Peripheral Battery Monitor
 settings.group.general = Generale
@@ -32,6 +43,9 @@ settings.startup.hint = Si avvia con Windows, direttamente nell'area di notifica
 
 settings.notifications = Attiva le notifiche
 settings.notifications.hint = Mostra un fumetto una volta ogni volta che un dispositivo scende al 20% o meno, non a ogni aggiornamento finché resta a quel livello.
+
+settings.checkUpdates = Cerca aggiornamenti automaticamente
+settings.checkUpdates.hint = Chiede a GitHub una volta al giorno se è stata pubblicata una versione più recente e propone di installarla. Nulla viene installato senza chiedere.
 
 settings.refresh = Intervallo di aggiornamento:
 settings.refresh.unit = min

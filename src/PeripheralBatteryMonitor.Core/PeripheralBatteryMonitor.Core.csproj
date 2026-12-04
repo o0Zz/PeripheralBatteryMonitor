@@ -19,6 +19,10 @@
     <Reference Include="mscorlib" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <!-- DataContractJsonSerializer, for the GitHub release answer in Release.cs. Part of
+         the framework, so nothing to embed; System.Text.Json would be a NuGet DLL. -->
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
 
   <ItemGroup>
