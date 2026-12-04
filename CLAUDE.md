@@ -76,6 +76,17 @@ All user settings live in the registry under **`HKCU\SOFTWARE\PeripheralBatteryM
 
 Auto-start is implemented by writing the exe path to **`HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\PeripheralBatteryMonitor`**.
 
+### Time-left estimate
+
+The `Info` window's *Time left* column. No device reports a remaining time, so it is estimated from how fast the level has dropped. `BatteryDischarge` (Core root) is the maths and holds one device's history; `BatteryHistory` keeps every device's in `%LOCALAPPDATA%\PeripheralBatteryMonitor\battery-history.txt`, beside the log. `BatteryDevice.Accept` records every successful read and `GetEstimatedTimeLeft` answers.
+
+- **Only the steps down are kept**: the level first seen after a charge, then the moment each lower level was first seen. A level seen again adds nothing, so the file changes a few times a day rather than every poll, and a device holds at most 101 samples.
+- **A rise of 5 points or more means it charged** and the history starts over. A smaller rise is ignored: levels read from the cell voltage recover a few points once a load stops.
+- **The first sample is left out of the fit.** It is when the app first saw that level, not when the device reached it — a device sits at 100% on its charger for hours, and counting that makes it look as if it drains slower than it does.
+- **A least-squares line through the remaining samples** gives a rate, and *current level ÷ rate* the time left. Wall-clock time, so the nights a mouse spends switched off count: "3 days" means three calendar days. Nothing is shown before two drops spanning at least an hour and two levels, or past a year.
+- **Persisted because devices drain slower than the app runs**: a mouse loses about a percent a day, and an in-memory history would restart at every reboot and never reach an estimate. Written through a `.tmp` and `File.Replace`; a read or write failure logs and costs the estimate, never the tray. An entry with no change in a year is dropped on load — nothing else removes a dongle moved to another port, which is a new device id.
+- **The file holds device ids**, which embed hardware ids, like the log. The `Local\` mutex is what makes the app its only writer. Tests use `BatteryHistory`'s path constructor, so they never touch the real file.
+
 ### Diagnostics
 
 `Diagnostics.Log` writes `%LOCALAPPDATA%\PeripheralBatteryMonitor\log.txt` **always, with no

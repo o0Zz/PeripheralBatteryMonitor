@@ -23,6 +23,7 @@ Features:
  - **One tray icon per device**: Optionally show a separate tray icon for every paired device instead of one aggregate icon for the lowest battery.
  - **Multiple languages**: English, French, German, Italian, Spanish and Simplified Chinese.
  - **Hide unknown-battery devices**: Optionally hide devices whose battery cannot be read from the tray, balloon tooltip and Info popup.
+ - **Estimated time left**: The Info popup shows roughly how long each device will last (`~45 min`, `~8 h`, `~3 days`), worked out from how fast it has been draining since it was last charged. It appears once the device has dropped at least two steps over at least an hour; slow devices like mice can take a few days.
 
 ## Quick Start Guide
 Follow the directions below to get started!

@@ -83,8 +83,7 @@ namespace PeripheralBatteryMonitor
                     int? level = boundProvider.ReadBattery(this);
                     if (level.HasValue)
                     {
-                        batteryLevel = level.Value;
-                        lastReadSucceeded = true;
+                        Accept(level.Value);
                         return;
                     }
                 }
@@ -100,9 +99,8 @@ namespace PeripheralBatteryMonitor
                     int? level = provider.ReadBattery(this);
                     if (level.HasValue)
                     {
-                        batteryLevel = level.Value;
                         boundProvider = provider;
-                        lastReadSucceeded = true;
+                        Accept(level.Value);
                         Log.Write("Battery", Describe(level.Value, provider));
                         return;
                     }
@@ -112,6 +110,13 @@ namespace PeripheralBatteryMonitor
                 lastReadSucceeded = false;
                 Log.Write("Battery", Describe(null, null));
             }
+        }
+
+        private void Accept(int level)
+        {
+            batteryLevel = level;
+            lastReadSucceeded = true;
+            BatteryHistory.Shared.Record(deviceID, level, DateTime.UtcNow);
         }
 
         /// <summary>
@@ -163,6 +168,12 @@ namespace PeripheralBatteryMonitor
         public int GetBatteryLevel()
         {
             return batteryLevel;
+        }
+
+        /// <summary>Roughly how long until 0%; null until the device has drained enough since it last charged to tell.</summary>
+        public TimeSpan? GetEstimatedTimeLeft()
+        {
+            return BatteryHistory.Shared.EstimateRemaining(deviceID, batteryLevel);
         }
 
         public string GetName()

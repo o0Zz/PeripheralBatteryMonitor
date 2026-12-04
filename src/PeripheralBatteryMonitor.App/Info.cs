@@ -7,6 +7,9 @@ namespace PeripheralBatteryMonitor
 {
     public partial class Info : Form
     {
+            //Device, state, battery level, time left.
+        private const int ColumnCount = 4;
+
         private DeviceManager deviceManager;
         private Func<bool> hideUnknownBattery;
         private Action refreshNow;
@@ -42,11 +45,12 @@ namespace PeripheralBatteryMonitor
         /// </summary>
         internal void ApplyStrings()
         {
-            if (listView1.Columns.Count == 3)
+            if (listView1.Columns.Count == ColumnCount)
             {
                 listView1.Columns[0].Text = Strings.Get("info.column.device");
                 listView1.Columns[1].Text = Strings.Get("info.column.state");
                 listView1.Columns[2].Text = Strings.Get("info.column.battery");
+                listView1.Columns[3].Text = Strings.Get("info.column.timeLeft");
             }
             toolStripStatusLabel1.Text = Strings.Get("info.lastUpdated") + " ";
             toolStripRefresh.Text = Strings.Get("button.refresh");
@@ -67,6 +71,7 @@ namespace PeripheralBatteryMonitor
             listView1.Columns.Add(Strings.Get("info.column.device"), fixedColumn);
             listView1.Columns.Add(Strings.Get("info.column.state"), fixedColumn);
             listView1.Columns.Add(Strings.Get("info.column.battery"), fixedColumn);
+            listView1.Columns.Add(Strings.Get("info.column.timeLeft"), fixedColumn);
 
             ApplyStrings();
 
@@ -77,19 +82,19 @@ namespace PeripheralBatteryMonitor
         }
 
         /// <summary>
-        /// The two fixed columns get a scaled width and the device name absorbs the remainder,
-        /// so the list spans the window exactly.
+        /// The fixed columns get a scaled width and the device name absorbs the remainder, so
+        /// the list spans the window exactly.
         /// </summary>
         private void LayoutColumns()
         {
-            if (listView1.Columns.Count != 3)
+            if (listView1.Columns.Count != ColumnCount)
                 return;
 
             int fixedColumn = Scale(100);
 
                 //The extra pixel keeps the total just inside the client area: a device column
                 //sized to the exact remainder produces a horizontal scrollbar.
-            int device = listView1.ClientSize.Width - (2 * fixedColumn) - 1;
+            int device = listView1.ClientSize.Width - ((ColumnCount - 1) * fixedColumn) - 1;
 
                 //A window dragged narrow must not produce a negative width, which throws.
             int minimum = Scale(60);
@@ -97,8 +102,8 @@ namespace PeripheralBatteryMonitor
                 device = minimum;
 
             listView1.Columns[0].Width = device;
-            listView1.Columns[1].Width = fixedColumn;
-            listView1.Columns[2].Width = fixedColumn;
+            for (int i = 1; i < ColumnCount; i++)
+                listView1.Columns[i].Width = fixedColumn;
         }
 
             //96 is the DPI the designer laid this form out at -- see AutoScaleDimensions.
@@ -259,6 +264,7 @@ namespace PeripheralBatteryMonitor
                     ? "info.state.connected" : "info.state.disconnected"));
                 listViewItem.SubItems.Add(theBatteryLevel < 0
                     ? "?" : theBatteryLevel + "%");
+                listViewItem.SubItems.Add(FormatTimeLeft(device.GetEstimatedTimeLeft()));
                 listView1.Items.Add(listViewItem);
 
             }
@@ -268,6 +274,21 @@ namespace PeripheralBatteryMonitor
             toolStripStatusLabel2.Text = lastUpdated.HasValue
                 ? lastUpdated.Value.ToString()
                 : Strings.Get("info.never");
+        }
+
+            //Under two days in hours: "~30 h" says more than "~1 day" about whether it lasts
+            //the evening.
+        private static string FormatTimeLeft(TimeSpan? left)
+        {
+            if (!left.HasValue)
+                return "—";
+
+            TimeSpan time = left.Value;
+            if (time.TotalHours < 1)
+                return Strings.Format("info.timeLeft.minutes", Math.Max(1, (int)Math.Round(time.TotalMinutes)));
+            if (time.TotalHours < 48)
+                return Strings.Format("info.timeLeft.hours", (int)Math.Round(time.TotalHours));
+            return Strings.Format("info.timeLeft.days", (int)Math.Round(time.TotalDays));
         }
     }
 }

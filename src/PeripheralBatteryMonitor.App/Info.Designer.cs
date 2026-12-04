@@ -99,15 +99,15 @@
             // above 100% the rows were clipped by the status strip.
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(416, 168);
+            this.ClientSize = new System.Drawing.Size(516, 168);
             this.ControlBox = false;
             // Fill first, Bottom second: docking is applied from the highest index down, so
             // the status strip claims its band and the list takes what is left.
             this.Controls.Add(this.listView1);
             this.Controls.Add(this.statusStrip1);
-            // Small enough to be useful, large enough that the two fixed columns plus a
+            // Small enough to be useful, large enough that the three fixed columns plus a
             // readable device column still fit. Scaled with the rest of the form.
-            this.MinimumSize = new System.Drawing.Size(320, 140);
+            this.MinimumSize = new System.Drawing.Size(420, 140);
             this.Icon = global::PeripheralBatteryMonitor.Properties.Resources.Icon_Battery_100;
             this.Name = "Info";
             this.Activated += new System.EventHandler(this.Info_Activated);

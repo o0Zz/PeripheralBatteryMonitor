@@ -80,10 +80,15 @@ settings.hideUnknown.hint = Some devices report no battery to Windows at all. Wh
 info.column.device = Device
 info.column.state = State
 info.column.battery = Battery level
+info.column.timeLeft = Time left
 info.state.connected = Connected
 info.state.disconnected = Disconnected
 info.lastUpdated = Last updated:
 info.never = -
+# {0} a whole number: the estimated time until the battery is empty
+info.timeLeft.minutes = ~{0} min
+info.timeLeft.hours = ~{0} h
+info.timeLeft.days = ~{0} days
 info.menu.unpair = Unpair...
 # {0} device name
 info.unpair.confirm = Remove '{0}' from Windows?\nTo use it again you will have to pair it again.
