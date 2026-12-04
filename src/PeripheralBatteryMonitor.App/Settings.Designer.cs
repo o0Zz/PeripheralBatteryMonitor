@@ -32,28 +32,21 @@
             this.groupGeneral = new System.Windows.Forms.GroupBox();
             this.layoutGeneral = new System.Windows.Forms.FlowLayoutPanel();
             this.checkBoxStartup = new System.Windows.Forms.CheckBox();
-            this.hintStartup = new System.Windows.Forms.Label();
             this.checkBoxNotification = new System.Windows.Forms.CheckBox();
-            this.hintNotification = new System.Windows.Forms.Label();
             this.checkBoxCheckUpdates = new System.Windows.Forms.CheckBox();
-            this.hintCheckUpdates = new System.Windows.Forms.Label();
             this.layoutRefreshPeriod = new System.Windows.Forms.FlowLayoutPanel();
             this.labelRefreshPeriod = new System.Windows.Forms.Label();
             this.numericUpDownRefreshPeriod = new System.Windows.Forms.NumericUpDown();
             this.labelRefreshUnit = new System.Windows.Forms.Label();
-            this.hintRefreshPeriod = new System.Windows.Forms.Label();
             this.layoutLanguage = new System.Windows.Forms.FlowLayoutPanel();
             this.labelLanguage = new System.Windows.Forms.Label();
             this.comboBoxLanguage = new System.Windows.Forms.ComboBox();
-            this.hintLanguage = new System.Windows.Forms.Label();
             this.groupDevices = new System.Windows.Forms.GroupBox();
             this.layoutDevices = new System.Windows.Forms.FlowLayoutPanel();
             this.checkBoxScanForEver = new System.Windows.Forms.CheckBox();
             this.hintScanForEver = new System.Windows.Forms.Label();
             this.checkBoxOneIconPerDevice = new System.Windows.Forms.CheckBox();
-            this.hintOneIconPerDevice = new System.Windows.Forms.Label();
             this.checkBoxHideUnknownBattery = new System.Windows.Forms.CheckBox();
-            this.hintHideUnknownBattery = new System.Windows.Forms.Label();
             this.layoutButtons = new System.Windows.Forms.FlowLayoutPanel();
             this.buttonClose = new System.Windows.Forms.Button();
             this.buttonAbout = new System.Windows.Forms.Button();
@@ -202,15 +195,10 @@
             this.layoutGeneral.AutoSize = true;
             this.layoutGeneral.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.layoutGeneral.Controls.Add(this.checkBoxStartup);
-            this.layoutGeneral.Controls.Add(this.hintStartup);
             this.layoutGeneral.Controls.Add(this.checkBoxNotification);
-            this.layoutGeneral.Controls.Add(this.hintNotification);
             this.layoutGeneral.Controls.Add(this.checkBoxCheckUpdates);
-            this.layoutGeneral.Controls.Add(this.hintCheckUpdates);
             this.layoutGeneral.Controls.Add(this.layoutRefreshPeriod);
-            this.layoutGeneral.Controls.Add(this.hintRefreshPeriod);
             this.layoutGeneral.Controls.Add(this.layoutLanguage);
-            this.layoutGeneral.Controls.Add(this.hintLanguage);
             this.layoutGeneral.Dock = System.Windows.Forms.DockStyle.Fill;
             this.layoutGeneral.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.layoutGeneral.Margin = new System.Windows.Forms.Padding(0);
@@ -221,59 +209,32 @@
             // checkBoxStartup
             //
             this.checkBoxStartup.AutoSize = true;
-            this.checkBoxStartup.Margin = new System.Windows.Forms.Padding(3, 3, 3, 0);
+            this.checkBoxStartup.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
             this.checkBoxStartup.Name = "checkBoxStartup";
             this.checkBoxStartup.TabIndex = 0;
             this.checkBoxStartup.Text = "Launch application on startup";
             this.checkBoxStartup.UseVisualStyleBackColor = true;
             this.checkBoxStartup.CheckedChanged += new System.EventHandler(this.checkBoxStartup_CheckedChanged);
             //
-            // hintStartup
-            //
-            this.hintStartup.AutoSize = true;
-            this.hintStartup.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.hintStartup.Margin = new System.Windows.Forms.Padding(20, 0, 3, 10);
-            this.hintStartup.MaximumSize = new System.Drawing.Size(400, 0);
-            this.hintStartup.Name = "hintStartup";
-            this.hintStartup.Text = "Start with Windows, straight into the tray. Off by default.";
-            //
             // checkBoxNotification
             //
             this.checkBoxNotification.AutoSize = true;
-            this.checkBoxNotification.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.checkBoxNotification.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
             this.checkBoxNotification.Name = "checkBoxNotification";
             this.checkBoxNotification.TabIndex = 1;
             this.checkBoxNotification.Text = "Enable notifications";
             this.checkBoxNotification.UseVisualStyleBackColor = true;
             this.checkBoxNotification.CheckedChanged += new System.EventHandler(this.checkBoxNotification_CheckedChanged);
             //
-            // hintNotification
-            //
-            this.hintNotification.AutoSize = true;
-            this.hintNotification.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.hintNotification.Margin = new System.Windows.Forms.Padding(20, 0, 3, 10);
-            this.hintNotification.MaximumSize = new System.Drawing.Size(400, 0);
-            this.hintNotification.Name = "hintNotification";
-            this.hintNotification.Text = "Show a balloon once each time a device drops to 20% or below, not on every refresh while it stays there.";
-            //
             // checkBoxCheckUpdates
             //
             this.checkBoxCheckUpdates.AutoSize = true;
-            this.checkBoxCheckUpdates.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.checkBoxCheckUpdates.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
             this.checkBoxCheckUpdates.Name = "checkBoxCheckUpdates";
             this.checkBoxCheckUpdates.TabIndex = 2;
             this.checkBoxCheckUpdates.Text = "Check for updates automatically";
             this.checkBoxCheckUpdates.UseVisualStyleBackColor = true;
             this.checkBoxCheckUpdates.CheckedChanged += new System.EventHandler(this.checkBoxCheckUpdates_CheckedChanged);
-            //
-            // hintCheckUpdates
-            //
-            this.hintCheckUpdates.AutoSize = true;
-            this.hintCheckUpdates.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.hintCheckUpdates.Margin = new System.Windows.Forms.Padding(20, 0, 3, 10);
-            this.hintCheckUpdates.MaximumSize = new System.Drawing.Size(400, 0);
-            this.hintCheckUpdates.Name = "hintCheckUpdates";
-            this.hintCheckUpdates.Text = "Ask GitHub once a day whether a newer version is published, and offer to install it. Nothing is installed without asking.";
             //
             // layoutRefreshPeriod
             //
@@ -335,22 +296,13 @@
             this.labelRefreshUnit.Name = "labelRefreshUnit";
             this.labelRefreshUnit.Text = "min";
             //
-            // hintRefreshPeriod
-            //
-            this.hintRefreshPeriod.AutoSize = true;
-            this.hintRefreshPeriod.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.hintRefreshPeriod.Margin = new System.Windows.Forms.Padding(3, 2, 3, 0);
-            this.hintRefreshPeriod.MaximumSize = new System.Drawing.Size(400, 0);
-            this.hintRefreshPeriod.Name = "hintRefreshPeriod";
-            this.hintRefreshPeriod.Text = "How often every tracked device is polled. Between 1 minute and 24 hours.";
-            //
             // layoutLanguage
             //
             this.layoutLanguage.AutoSize = true;
             this.layoutLanguage.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.layoutLanguage.Controls.Add(this.labelLanguage);
             this.layoutLanguage.Controls.Add(this.comboBoxLanguage);
-            this.layoutLanguage.Margin = new System.Windows.Forms.Padding(0, 10, 0, 0);
+            this.layoutLanguage.Margin = new System.Windows.Forms.Padding(0, 3, 0, 0);
             this.layoutLanguage.Name = "layoutLanguage";
             this.layoutLanguage.TabIndex = 4;
             this.layoutLanguage.WrapContents = false;
@@ -380,15 +332,6 @@
             this.comboBoxLanguage.TabIndex = 0;
             this.comboBoxLanguage.SelectedIndexChanged += new System.EventHandler(this.comboBoxLanguage_SelectedIndexChanged);
             //
-            // hintLanguage
-            //
-            this.hintLanguage.AutoSize = true;
-            this.hintLanguage.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.hintLanguage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 0);
-            this.hintLanguage.MaximumSize = new System.Drawing.Size(400, 0);
-            this.hintLanguage.Name = "hintLanguage";
-            this.hintLanguage.Text = "Applies straight away. Names reported by a device stay as the device spells them.";
-            //
             // groupDevices
             //
             this.groupDevices.Controls.Add(this.layoutDevices);
@@ -409,9 +352,7 @@
             this.layoutDevices.Controls.Add(this.checkBoxScanForEver);
             this.layoutDevices.Controls.Add(this.hintScanForEver);
             this.layoutDevices.Controls.Add(this.checkBoxOneIconPerDevice);
-            this.layoutDevices.Controls.Add(this.hintOneIconPerDevice);
             this.layoutDevices.Controls.Add(this.checkBoxHideUnknownBattery);
-            this.layoutDevices.Controls.Add(this.hintHideUnknownBattery);
             this.layoutDevices.Dock = System.Windows.Forms.DockStyle.Fill;
             this.layoutDevices.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.layoutDevices.Margin = new System.Windows.Forms.Padding(0);
@@ -433,48 +374,30 @@
             //
             this.hintScanForEver.AutoSize = true;
             this.hintScanForEver.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.hintScanForEver.Margin = new System.Windows.Forms.Padding(20, 0, 3, 10);
+            this.hintScanForEver.Margin = new System.Windows.Forms.Padding(20, 0, 3, 6);
             this.hintScanForEver.MaximumSize = new System.Drawing.Size(400, 0);
             this.hintScanForEver.Name = "hintScanForEver";
-            this.hintScanForEver.Text = "Keep watching for newly paired Bluetooth devices. When off, only devices already paired at startup are tracked. USB dongles are always picked up.";
+            this.hintScanForEver.Text = "When off, only Bluetooth devices paired before startup are tracked.";
             //
             // checkBoxOneIconPerDevice
             //
             this.checkBoxOneIconPerDevice.AutoSize = true;
-            this.checkBoxOneIconPerDevice.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.checkBoxOneIconPerDevice.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
             this.checkBoxOneIconPerDevice.Name = "checkBoxOneIconPerDevice";
             this.checkBoxOneIconPerDevice.TabIndex = 1;
             this.checkBoxOneIconPerDevice.Text = "Show one tray icon per device";
             this.checkBoxOneIconPerDevice.UseVisualStyleBackColor = true;
             this.checkBoxOneIconPerDevice.CheckedChanged += new System.EventHandler(this.checkBoxOneIconPerDevice_CheckedChanged);
             //
-            // hintOneIconPerDevice
-            //
-            this.hintOneIconPerDevice.AutoSize = true;
-            this.hintOneIconPerDevice.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.hintOneIconPerDevice.Margin = new System.Windows.Forms.Padding(20, 0, 3, 10);
-            this.hintOneIconPerDevice.MaximumSize = new System.Drawing.Size(400, 0);
-            this.hintOneIconPerDevice.Name = "hintOneIconPerDevice";
-            this.hintOneIconPerDevice.Text = "When off, one icon shows the lowest battery of all devices and its tooltip lists each one.";
-            //
             // checkBoxHideUnknownBattery
             //
             this.checkBoxHideUnknownBattery.AutoSize = true;
-            this.checkBoxHideUnknownBattery.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.checkBoxHideUnknownBattery.Margin = new System.Windows.Forms.Padding(3, 3, 3, 3);
             this.checkBoxHideUnknownBattery.Name = "checkBoxHideUnknownBattery";
             this.checkBoxHideUnknownBattery.TabIndex = 2;
             this.checkBoxHideUnknownBattery.Text = "Hide devices with unknown battery level";
             this.checkBoxHideUnknownBattery.UseVisualStyleBackColor = true;
             this.checkBoxHideUnknownBattery.CheckedChanged += new System.EventHandler(this.checkBoxHideUnknownBattery_CheckedChanged);
-            //
-            // hintHideUnknownBattery
-            //
-            this.hintHideUnknownBattery.AutoSize = true;
-            this.hintHideUnknownBattery.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.hintHideUnknownBattery.Margin = new System.Windows.Forms.Padding(20, 0, 3, 0);
-            this.hintHideUnknownBattery.MaximumSize = new System.Drawing.Size(400, 0);
-            this.hintHideUnknownBattery.Name = "hintHideUnknownBattery";
-            this.hintHideUnknownBattery.Text = "Some devices report no battery to Windows at all. When on, they are left out of the tray, the tooltip and the device list.";
             //
             // layoutButtons
             //
@@ -577,28 +500,21 @@
         private System.Windows.Forms.GroupBox groupGeneral;
         private System.Windows.Forms.FlowLayoutPanel layoutGeneral;
         private System.Windows.Forms.CheckBox checkBoxStartup;
-        private System.Windows.Forms.Label hintStartup;
         private System.Windows.Forms.CheckBox checkBoxNotification;
-        private System.Windows.Forms.Label hintNotification;
         private System.Windows.Forms.CheckBox checkBoxCheckUpdates;
-        private System.Windows.Forms.Label hintCheckUpdates;
         private System.Windows.Forms.FlowLayoutPanel layoutRefreshPeriod;
         private System.Windows.Forms.Label labelRefreshPeriod;
         private System.Windows.Forms.NumericUpDown numericUpDownRefreshPeriod;
         private System.Windows.Forms.Label labelRefreshUnit;
-        private System.Windows.Forms.Label hintRefreshPeriod;
         private System.Windows.Forms.FlowLayoutPanel layoutLanguage;
         private System.Windows.Forms.Label labelLanguage;
         private System.Windows.Forms.ComboBox comboBoxLanguage;
-        private System.Windows.Forms.Label hintLanguage;
         private System.Windows.Forms.GroupBox groupDevices;
         private System.Windows.Forms.FlowLayoutPanel layoutDevices;
         private System.Windows.Forms.CheckBox checkBoxScanForEver;
         private System.Windows.Forms.Label hintScanForEver;
         private System.Windows.Forms.CheckBox checkBoxOneIconPerDevice;
-        private System.Windows.Forms.Label hintOneIconPerDevice;
         private System.Windows.Forms.CheckBox checkBoxHideUnknownBattery;
-        private System.Windows.Forms.Label hintHideUnknownBattery;
         private System.Windows.Forms.FlowLayoutPanel layoutButtons;
         private System.Windows.Forms.Button buttonClose;
         private System.Windows.Forms.Button buttonAbout;

@@ -39,30 +39,23 @@ settings.group.general = Allgemein
 settings.group.devices = Geräte und Symbole
 
 settings.startup = Anwendung beim Start ausführen
-settings.startup.hint = Startet mit Windows, direkt in den Infobereich. Standardmäßig aus.
 
 settings.notifications = Benachrichtigungen aktivieren
-settings.notifications.hint = Zeigt einmal eine Sprechblase, sobald ein Gerät auf 20 % oder weniger fällt – nicht bei jeder Aktualisierung, solange es dort bleibt.
 
 settings.checkUpdates = Automatisch nach Updates suchen
-settings.checkUpdates.hint = Fragt einmal täglich bei GitHub nach, ob eine neuere Version veröffentlicht wurde, und bietet die Installation an. Ohne Rückfrage wird nichts installiert.
 
 settings.refresh = Aktualisierungsintervall:
 settings.refresh.unit = Min.
-settings.refresh.hint = Wie oft jedes erfasste Gerät abgefragt wird. Zwischen 1 Minute und 24 Stunden.
 
 settings.language = Sprache:
 settings.language.auto = Wie Windows
-settings.language.hint = Wird sofort übernommen. Von einem Gerät gemeldete Namen bleiben, wie das Gerät sie schreibt.
 
 settings.autoDetect = Neue Geräte automatisch erkennen
-settings.autoDetect.hint = Sucht weiterhin nach neu gekoppelten Bluetooth-Geräten. Wenn aus, werden nur beim Start bereits gekoppelte Geräte erfasst. USB-Dongles werden immer erkannt.
+settings.autoDetect.hint = Wenn aus, werden nur beim Start bereits gekoppelte Bluetooth-Geräte überwacht.
 
 settings.oneIconPerDevice = Ein Symbol pro Gerät anzeigen
-settings.oneIconPerDevice.hint = Wenn aus, zeigt ein einzelnes Symbol den niedrigsten Ladestand aller Geräte, und die QuickInfo listet sie einzeln auf.
 
 settings.hideUnknown = Geräte mit unbekanntem Ladestand ausblenden
-settings.hideUnknown.hint = Manche Geräte melden Windows überhaupt keinen Akku. Wenn ein, bleiben sie aus dem Infobereich, der QuickInfo und der Geräteliste heraus.
 
 # ---- Geräteliste ----
 info.column.device = Gerät

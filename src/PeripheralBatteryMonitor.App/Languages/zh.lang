@@ -39,30 +39,23 @@ settings.group.general = 常规
 settings.group.devices = 设备与托盘图标
 
 settings.startup = 开机时启动应用
-settings.startup.hint = 随 Windows 启动并直接驻留系统托盘。默认关闭。
 
 settings.notifications = 启用低电量通知
-settings.notifications.hint = 每当设备电量降至 20% 或以下时显示一次气泡通知；电量持续处于该范围时，不会在每次刷新时重复提醒。
 
 settings.checkUpdates = 自动检查更新
-settings.checkUpdates.hint = 每天向 GitHub 查询一次是否发布了新版本，并提示安装。未经确认不会安装任何内容。
 
 settings.refresh = 刷新间隔：
 settings.refresh.unit = 分钟
-settings.refresh.hint = 每隔多久轮询所有跟踪的设备。可设置为 1 分钟至 24 小时。
 
 settings.language = 语言：
 settings.language.auto = 跟随 Windows
-settings.language.hint = 立即生效。设备上报的名称保持原样。
 
 settings.autoDetect = 自动检测新设备
-settings.autoDetect.hint = 持续监测新配对的蓝牙设备。关闭后，仅跟踪应用启动时已配对的设备；USB 接收器始终会被检测。
+settings.autoDetect.hint = 关闭时，仅跟踪启动时已配对的蓝牙设备。
 
 settings.oneIconPerDevice = 每台设备显示一个托盘图标
-settings.oneIconPerDevice.hint = 关闭时只显示一个图标，展示所有设备中的最低电量；工具提示会列出各台设备。
 
 settings.hideUnknown = 隐藏电量未知的设备
-settings.hideUnknown.hint = 部分设备不会向 Windows 上报电量。启用后，这些设备将不会出现在托盘、工具提示和设备列表中。
 
 # ---- 设备列表 ----
 info.column.device = 设备

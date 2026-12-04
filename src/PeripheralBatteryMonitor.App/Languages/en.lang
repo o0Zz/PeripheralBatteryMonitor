@@ -51,30 +51,16 @@ settings.group.general = General
 settings.group.devices = Devices and tray icons
 
 settings.startup = Launch application on startup
-settings.startup.hint = Start with Windows, straight into the tray. Off by default.
-
 settings.notifications = Enable notifications
-settings.notifications.hint = Show a balloon once each time a device drops to 20% or below, not on every refresh while it stays there.
-
 settings.checkUpdates = Check for updates automatically
-settings.checkUpdates.hint = Ask GitHub once a day whether a newer version is published, and offer to install it. Nothing is installed without asking.
-
 settings.refresh = Refresh period:
 settings.refresh.unit = min
-settings.refresh.hint = How often every tracked device is polled. Between 1 minute and 24 hours.
-
 settings.language = Language:
 settings.language.auto = Same as Windows
-settings.language.hint = Applies straight away. Names reported by a device stay as the device spells them.
-
 settings.autoDetect = Automatically detect new devices
-settings.autoDetect.hint = Keep watching for newly paired Bluetooth devices. When off, only devices already paired at startup are tracked. USB dongles are always picked up.
-
+settings.autoDetect.hint = When off, only Bluetooth devices paired before startup are tracked.
 settings.oneIconPerDevice = Show one tray icon per device
-settings.oneIconPerDevice.hint = When off, one icon shows the lowest battery of all devices and its tooltip lists each one.
-
 settings.hideUnknown = Hide devices with unknown battery level
-settings.hideUnknown.hint = Some devices report no battery to Windows at all. When on, they are left out of the tray, the tooltip and the device list.
 
 # ---- device list popup ----
 info.column.device = Device

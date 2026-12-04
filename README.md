@@ -41,36 +41,6 @@ Follow the directions below to get started!
 ### How to Access Settings
 When the application is running, right-click the battery icon in the system tray and select *Settings*. All changes apply immediately — no restart required.
 
-### Settings Breakdown
-
-**General**
-
-- [ ] **Launch application on startup**
-  - *[Off by default]* Boot the application automatically when Windows starts.
-
-- [x] **Enable notifications**
-  - When a device drops below 20%, a balloon notification is shown (once per low-battery transition).
-
-- [x] **Check for updates automatically**
-  - Once a day the app asks GitHub whether a newer release is published. If one is, a balloon offers it; clicking it (or *Install version X…* in the tray menu) asks for confirmation, downloads the new `PeripheralBatteryMonitor.exe`, checks it against the SHA-256 GitHub publishes, puts it in place of the running one and restarts. Nothing is installed without asking. *Check for updates* in the tray menu runs the same check on demand. If the exe sits in a folder you cannot write to (such as `Program Files`), the app offers to open the download page instead.
-
-- [x] **Refresh period [5 min default]**
-  - How often the application polls battery levels for every tracked device, from 1 minute to 24 hours.
-
-- [x] **Language [same as Windows by default]**
-  - English, French, German, Italian, Spanish or Simplified Chinese. Applies immediately — no restart.
-
-**Devices and tray icons**
-
-- [x] **Automatically detect new devices**
-  - When checked, the app keeps watching for newly paired Bluetooth devices. When unchecked, it only enumerates devices that were already paired when the app started. Devices on a USB dongle are picked up either way.
-
-- [ ] **Show one tray icon per device**
-  - *[Off by default]* When checked, each paired device gets its own tray icon with its own battery glyph and tooltip. When unchecked, a single tray icon shows the lowest battery across all devices and a multi-line tooltip listing each device.
-
-- [ ] **Hide devices with unknown battery level**
-  - *[Off by default]* When checked, devices whose battery can't be read (showing `?` / `-1%`) are hidden from the tray icons, the balloon tooltip and the Info popup.
-
 ## 🔧Troubleshooting🔧
 
 - **Battery icon not in system tray**

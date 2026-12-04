@@ -758,7 +758,8 @@ namespace PeripheralBatteryMonitor
         /// </summary>
         private void ApplyStrings()
         {
-            Text = Strings.Get("settings.title");
+                //Three parts: the fourth is CI's count of commits since the tag, 0 on a release.
+            Text = Strings.Get("settings.title") + " " + GetType().Assembly.GetName().Version.ToString(3);
 
             refreshToolStripMenuItem.Text = Strings.Get("tray.refresh");
             restartBluetoothToolStripMenuItem.Text = Strings.Get("tray.restartBluetooth");
@@ -769,24 +770,17 @@ namespace PeripheralBatteryMonitor
 
             groupGeneral.Text = Strings.Get("settings.group.general");
             checkBoxStartup.Text = Strings.Get("settings.startup");
-            hintStartup.Text = Strings.Get("settings.startup.hint");
             checkBoxNotification.Text = Strings.Get("settings.notifications");
-            hintNotification.Text = Strings.Get("settings.notifications.hint");
             checkBoxCheckUpdates.Text = Strings.Get("settings.checkUpdates");
-            hintCheckUpdates.Text = Strings.Get("settings.checkUpdates.hint");
             labelRefreshPeriod.Text = Strings.Get("settings.refresh");
             labelRefreshUnit.Text = Strings.Get("settings.refresh.unit");
-            hintRefreshPeriod.Text = Strings.Get("settings.refresh.hint");
             labelLanguage.Text = Strings.Get("settings.language");
-            hintLanguage.Text = Strings.Get("settings.language.hint");
 
             groupDevices.Text = Strings.Get("settings.group.devices");
             checkBoxScanForEver.Text = Strings.Get("settings.autoDetect");
             hintScanForEver.Text = Strings.Get("settings.autoDetect.hint");
             checkBoxOneIconPerDevice.Text = Strings.Get("settings.oneIconPerDevice");
-            hintOneIconPerDevice.Text = Strings.Get("settings.oneIconPerDevice.hint");
             checkBoxHideUnknownBattery.Text = Strings.Get("settings.hideUnknown");
-            hintHideUnknownBattery.Text = Strings.Get("settings.hideUnknown.hint");
 
             buttonAbout.Text = Strings.Get("button.about");
             buttonClose.Text = Strings.Get("button.close");

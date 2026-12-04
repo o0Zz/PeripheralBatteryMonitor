@@ -39,30 +39,23 @@ settings.group.general = Général
 settings.group.devices = Périphériques et icônes
 
 settings.startup = Lancer l'application au démarrage
-settings.startup.hint = Démarre avec Windows, directement dans la zone de notification. Désactivé par défaut.
 
 settings.notifications = Activer les notifications
-settings.notifications.hint = Affiche une infobulle chaque fois qu'un périphérique passe à 20 % ou moins, et non à chaque actualisation tant qu'il y reste.
 
 settings.checkUpdates = Rechercher automatiquement les mises à jour
-settings.checkUpdates.hint = Demande une fois par jour à GitHub si une version plus récente est publiée, et propose de l'installer. Rien n'est installé sans votre accord.
 
 settings.refresh = Période d'actualisation :
 settings.refresh.unit = min
-settings.refresh.hint = Fréquence d'interrogation de chaque périphérique suivi. Entre 1 minute et 24 heures.
 
 settings.language = Langue :
 settings.language.auto = Comme Windows
-settings.language.hint = Prend effet immédiatement. Les noms signalés par un périphérique restent tels qu'il les écrit.
 
 settings.autoDetect = Détecter automatiquement les nouveaux périphériques
-settings.autoDetect.hint = Continue à surveiller les nouveaux périphériques Bluetooth appairés. Si désactivé, seuls ceux déjà appairés au démarrage sont suivis. Les dongles USB sont toujours détectés.
+settings.autoDetect.hint = Si désactivé, seuls les appareils Bluetooth déjà appairés au démarrage sont suivis.
 
 settings.oneIconPerDevice = Une icône par périphérique
-settings.oneIconPerDevice.hint = Si désactivé, une seule icône affiche le niveau le plus bas de tous les périphériques et son infobulle les énumère.
 
 settings.hideUnknown = Masquer les périphériques dont la batterie est inconnue
-settings.hideUnknown.hint = Certains périphériques ne signalent aucune batterie à Windows. Si activé, ils sont exclus de la zone de notification, de l'infobulle et de la liste.
 
 # ---- liste des périphériques ----
 info.column.device = Périphérique
